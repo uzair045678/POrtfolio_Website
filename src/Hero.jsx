@@ -109,7 +109,7 @@ export default function Hero() {
         </p>
         <Socials />
         <div className="buttons">
-          <a className="btn primary" href="https://drive.google.com/file/d/1SFvy9tz3M3zbPICQiOPr3EyrsOMCE05q/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Check my CV</a>
+          <a className="btn primary" href={`${base}Uzair_AR-VR_Developer.pdf`} target="_blank" rel="noopener noreferrer">Check my CV</a>
           <a className="btn outline" href="#contact">Contact Me</a>
         </div>
       </div>
