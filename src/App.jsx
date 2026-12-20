@@ -22,6 +22,9 @@ import { projectList, featuredProjects } from "./projects.js";
 
 const base = import.meta.env.BASE_URL || "/";
 
+const projectType = (project) => project?.meta?.find((item) => item.label === "Type")?.value;
+const projectProblem = (project) => project?.problem || project?.desc || "";
+
 const skills = [
   { icon: <Gamepad2 />, title: "Engines & Languages", items: ["Unity (2D/3D, AR, VR)", "Unreal Engine (BP, C++)", "C#", "C++", "Python"] },
   { icon: <Cpu />, title: "XR & Networking", items: ["Photon / Mirror", "Netcode for GameObjects", "Firebase", "Vuforia", "XR Toolkit", "AR Foundation", "Meta XR SDK"] },
@@ -213,20 +216,25 @@ function Portfolio({ onOpen }) {
 }
 
 function ProjectCard({ project, onOpen }) {
+  const type = projectType(project);
   return (
     <article className="projectCard">
-      {project.video ? (
-        <LazyVideo src={project.video} poster={project.image} title={project.title} />
-      ) : (
-        <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
-      )}
+      <div className="projectMedia">
+        {project.video ? (
+          <LazyVideo src={project.video} poster={project.image} title={project.title} />
+        ) : (
+          <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+        )}
+      </div>
+      {type ? <span className="projectTypeBadge">{type}</span> : null}
       <h3>{project.title}</h3>
-      <p className="projectCardDesc">{project.desc}</p>
+      <span className="projectProblemLabel">Problem</span>
+      <p className="projectCardDesc">{projectProblem(project)}</p>
       <div className="tags" aria-label="Project technologies">
         {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
       </div>
       <span className="viewProject" aria-hidden="true">
-        Check Details <ArrowRight />
+        Read case study <ArrowRight />
       </span>
       <button
         className="cardHitArea"
@@ -245,40 +253,46 @@ function FeaturedProjects({ onOpen }) {
       <p className="label">FEATURED</p>
       <h2 className="sectionTitle">Featured <span>Projects</span></h2>
       <div className="videoGrid">
-        {featuredProjects.map((project) => (
-          <motion.article
-            className="videoCard"
-            key={project.slug}
-            initial={{ scale: 0.96 }}
-            whileInView={{ scale: 1 }}
-            whileHover={{ y: -8 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-          >
-            <div className="videoBox">
-              {project.video ? (
-                <LazyVideo src={project.video} poster={project.image} title={project.title} />
-              ) : (
-                <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
-              )}
-            </div>
-            <h3>{project.title}</h3>
-            <p className="projectCardDesc">{project.desc}</p>
-            <div className="tags" aria-label="Project technologies">
-              {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-            </div>
-            <span className="viewProject" aria-hidden="true">
-              Check Details <ArrowRight />
-            </span>
-            <button
-              className="cardHitArea"
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={`View project: ${project.title}`}
-              onClick={() => onOpen(project.slug)}
-            />
-          </motion.article>
-        ))}
+        {featuredProjects.map((project) => {
+          const full = projectList.find((item) => item.slug === project.slug);
+          const type = projectType(full ?? project);
+          return (
+            <motion.article
+              className="videoCard"
+              key={project.slug}
+              initial={{ scale: 0.96 }}
+              whileInView={{ scale: 1 }}
+              whileHover={{ y: -8 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.24, ease: "easeOut" }}
+            >
+              <div className="videoBox">
+                {project.video ? (
+                  <LazyVideo src={project.video} poster={project.image} title={project.title} />
+                ) : (
+                  <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+                )}
+              </div>
+              {type ? <span className="projectTypeBadge">{type}</span> : null}
+              <h3>{project.title}</h3>
+              <span className="projectProblemLabel">Problem</span>
+              <p className="projectCardDesc">{projectProblem(full ?? project)}</p>
+              <div className="tags" aria-label="Project technologies">
+                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+              <span className="viewProject" aria-hidden="true">
+                Read case study <ArrowRight />
+              </span>
+              <button
+                className="cardHitArea"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`View project: ${project.title}`}
+                onClick={() => onOpen(project.slug)}
+              />
+            </motion.article>
+          );
+        })}
       </div>
     </section>
   );
@@ -454,10 +468,14 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .videoPlaceholder:hover .videoThumb { transform: scale(1.06); filter: brightness(.5); }
 /* Keeps the inline play button above the stretched card hit area. */
 .projectCard .videoPlaceholder, .projectCard video, .videoCard .videoBox { position: relative; z-index: 2; }
-.projectCard img, .projectCard .videoPlaceholder { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.projectCard img, .projectCard .videoPlaceholder { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
 .projectCard video { width: 100%; border-radius: 12px; border: 1px solid var(--border); }
-.projectCard h3, .videoCard h3 { font-size: 22px; margin: 18px 0 8px; }
-.projectCard h3 { line-height: 1.15; min-height: 2.3em; }
+.projectCard h3, .videoCard h3 { font-size: 22px; margin: 10px 0 8px; line-height: 1.15; min-height: 2.3em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; transition: color .3s; }
+.projectCard:hover h3, .videoCard:hover h3 { color: var(--cyan); }
+.projectMedia { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
+.projectMedia:has(> video) { aspect-ratio: auto; }
+.projectTypeBadge { align-self: flex-start; display: inline-flex; align-items: center; margin-top: 14px; padding: 5px 10px; border: 1px solid rgba(0,255,240,.35); border-radius: 999px; background: rgba(0,255,240,.07); color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.projectProblemLabel { display: block; margin: 0 0 4px; color: var(--cyan); font-size: 10.5px; font-weight: 800; letter-spacing: 2.5px; line-height: 1.2; text-transform: uppercase; }
 .projectCard p, .videoCard p { color: var(--muted); line-height: 1.6; }
 /* Card summaries stay at two lines; the full copy lives in the modal. */
 .projectCardDesc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.2em; }

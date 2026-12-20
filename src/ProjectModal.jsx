@@ -138,11 +138,11 @@ function ModalBody({ project, onClose, onNavigate }) {
 
           {tail ? null : <HeroMedia project={project} />}
 
-          {project.meta?.length ? <MetaGrid meta={project.meta} /> : null}
-
           {project.problem ? (
             <Section title="Problem"><p>{project.problem}</p></Section>
           ) : null}
+
+          {project.meta?.length ? <MetaGrid meta={project.meta} /> : null}
 
           {project.sections?.length
             ? project.sections.map((section) => <RichSection key={section.title} section={section} />)

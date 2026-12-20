@@ -61,6 +61,7 @@ const projects = [
       { label: "Company", value: "Codistan Ventures" },
       { label: "Platform", value: "Meta Quest" },
       { label: "Stack", value: "Unity, C#, Convai, XR Interaction, Meta Quest" },
+      { label: "Type", value: "VR training app" },
     ],
     metaTail: [
       { label: "Role", value: "VR / Gameplay Programmer (C#, Unity)" },
@@ -116,6 +117,7 @@ const projects = [
       { label: "Engine", value: "Unreal Engine 5" },
       { label: "Stack", value: "C++, Blueprints" },
       { label: "Networking", value: "Server-authoritative multiplayer" },
+      { label: "Type", value: "Multiplayer VR sim" },
     ],
     problem: "A VR helicopter has two crew in the same aircraft, but only one headset can drive the flight controls at a time. Control has to hand over between pilot and co-pilot without the aircraft desyncing or the server losing track of who owns it.",
     sections: [
@@ -252,6 +254,7 @@ const projects = [
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, OpenCV, cloud recognition" },
+      { label: "Type", value: "AR platform" },
     ],
     problem: "Image targets in an AR app are usually fixed when the build is compiled, so adding one means shipping an update. This platform moves target creation to runtime: users upload a target while the app is running and decide what it renders.",
     sections: [
@@ -417,6 +420,7 @@ const projects = [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, Mirror, Firebase Realtime Database" },
       { label: "Hardware", value: "Arduino robots" },
+      { label: "Type", value: "Robot control app" },
     ],
     problem: "Physical robots and the desktop application that drives them are separate systems. Control commands and live battle telemetry have to cross between hardware and software in real time, and local multiplayer needs both sides in sync.",
     sections: [
@@ -455,6 +459,7 @@ const projects = [
       { label: "Platform", value: "Android" },
       { label: "Engine", value: "Unity" },
       { label: "Store", value: "Google Play" },
+      { label: "Type", value: "Live mobile game" },
     ],
     problem: "A live Android puzzle game with 10k+ downloads. Once it shipped, the priorities moved to startup time and monetisation — the game needed to start fast and fund itself through ads and analytics.",
     sections: [
