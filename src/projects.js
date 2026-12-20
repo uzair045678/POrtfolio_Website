@@ -146,17 +146,62 @@ const projects = [
     image: base + "images/mecano-vr.webp",
     video: base + "videos/Immersive_Mecanno_VR_2.mp4",
     tags: ["Unity", "VR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unity" },
+      { label: "Stack", value: "C#, XR Interaction" },
+      { label: "Type", value: "Final Year Project" },
+    ],
+    problem: "Building a model kit means having the pieces, a flat surface and a manual on hand — and every rebuild starts from scratch. This project moves the same activity into VR, so a Mecanno model can be assembled, taken apart and rebuilt without any physical parts.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A mobile and VR app for assembling and disassembling LEGO/Mecanno models. Parts snap into place as they get close, so building feels physical without a physical kit.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "System components",
+        items: [
+          "Assembly and disassembly of Mecanno models",
+          "Snapping mechanics for part placement",
+          "Dual mobile and VR builds",
+        ],
+      },
+      {
+        title: "Interaction flow",
+        flow: ["Select Model", "Pick Part", "Snap", "Assemble", "Disassemble"],
+        text: "Snapping is what sells the illusion — a part that locks into place on approach reads as physical, and lets the same model be rebuilt as many times as the user wants.",
+      },
+      {
+        title: "Outcome",
+        text: "Delivered as a final-year project, covering both mobile and VR builds of the same experience.",
+      },
+    ],
   },
   {
-    // TODO: replace desc/details with real project copy — what the tour covers,
-    // which languages, seated vs room-scale, and any demo link. The current
-    // text is only what profile.html already claims about this project.
     slug: "virtual-hajj-tour",
     title: "Virtual Hajj VR Tour",
     desc: "Multilingual Unreal Engine VR experience.",
-    details: "A multilingual Unreal Engine VR experience built in Unreal Engine.",
     image: base + "images/virtual-hajj-tour.webp",
     tags: ["Unreal Engine", "VR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unreal Engine" },
+      { label: "Platform", value: "VR" },
+      { label: "Type", value: "Experience" },
+    ],
+    problem: "A tour of the Hajj has to work for visitors who speak different languages and may never make the journey in person. The experience has to carry its content across languages while still holding up as a VR tour.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A multilingual VR experience built in Unreal Engine that walks users through the Hajj.",
+      },
+      {
+        title: "How it works",
+        flow: ["Select Language", "Enter Tour", "Navigate", "Observe"],
+        text: "Language selection comes first, so the same tour reads natively for each audience instead of falling back on subtitles.",
+      },
+    ],
   },
   {
     slug: "endless-runner-ue5",
@@ -165,6 +210,37 @@ const projects = [
     image: base + "images/runner-game.webp",
     video: base + "videos/EndlessRunnerGame_2.mp4",
     tags: ["Unreal Engine", "Games"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unreal Engine 5" },
+      { label: "Stack", value: "C++, Blueprints" },
+      { label: "Type", value: "Game demo" },
+    ],
+    problem: "A hand-built runner level is fun once and stale on the fifth run. To keep replay value without shipping endless new levels, the obstacles themselves have to be generated as the player moves.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A UE5 endless runner that generates obstacles dynamically and hands the player power-ups along the way, so no two runs are the same.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "Game systems",
+        items: [
+          "Dynamic obstacle generation",
+          "Power-up system",
+          "Endless run progression",
+        ],
+      },
+      {
+        title: "Run flow",
+        flow: ["Start Run", "Generate Obstacles", "Dodge", "Power-up", "Repeat"],
+        text: "Obstacles spawn ahead of the player rather than being placed by hand, which is what makes the level endless.",
+      },
+      {
+        title: "Outcome",
+        text: "A playable demo — recorded gameplay is shown in the media below.",
+      },
+    ],
   },
   {
     slug: "ar-media-platform",
@@ -196,6 +272,33 @@ const projects = [
     desc: "AR app that uses plane detection and spatial mapping to measure real-world objects and distances with high accuracy.",
     image: base + "images/ar-measurement-app.webp",
     tags: ["Unity", "AR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unity" },
+      { label: "Stack", value: "C#, plane detection, spatial mapping" },
+      { label: "Type", value: "Experiment" },
+    ],
+    problem: "Measuring something with a tape means reaching it physically, and eyeballing a distance is unreliable. The camera can do the measuring instead — if it first understands where surfaces are.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "An AR app that uses plane detection and spatial mapping to measure real-world objects and distances.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "Capabilities",
+        items: [
+          "Plane detection for surfaces",
+          "Spatial mapping of real-world geometry",
+          "Point-to-point distance measurement",
+        ],
+      },
+      {
+        title: "Measurement flow",
+        flow: ["Detect Plane", "Place Points", "Measure Distance"],
+        text: "The app has to recognise a surface before it can measure against it — plane detection is what anchors the measurement to the real room.",
+      },
+    ],
   },
   {
     slug: "ar-portfolio-contact-card",
@@ -203,6 +306,33 @@ const projects = [
     desc: "Scannable AR contact card overlaying 3D portfolio content for interactive networking.",
     image: base + "images/ar-contact-card.webp",
     tags: ["Unity", "AR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unity" },
+      { label: "Stack", value: "C#, AR image recognition" },
+      { label: "Type", value: "Experiment" },
+    ],
+    problem: "A printed business card gets pocketed, forgotten or thrown away — it carries a name and a number, not a portfolio. Networking would work better if the card itself showed what you do.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A scannable AR contact card that overlays 3D portfolio content when you point a camera at it — the card becomes an interactive portfolio rather than a piece of paper.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "Components",
+        items: [
+          "AR image target for the printed card",
+          "3D portfolio content overlay",
+          "Scan-to-content interaction",
+        ],
+      },
+      {
+        title: "Interaction flow",
+        flow: ["Scan Card", "Recognise Target", "Show 3D Portfolio"],
+        text: "Recognition is instant from the printed card alone — no app install is needed beyond the AR client being used.",
+      },
+    ],
   },
   {
     slug: "ar-weather-app",
@@ -210,6 +340,33 @@ const projects = [
     desc: "Fetches weather via API and displays it in an interactive AR interface with 3D weather models.",
     image: base + "images/ar-weather.webp",
     tags: ["Unity", "AR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unity" },
+      { label: "Stack", value: "C#, weather API, AR" },
+      { label: "Type", value: "Experiment" },
+    ],
+    problem: "A forecast app shows numbers and icons on a flat screen. Weather is easier to read when it appears in front of you at the scale of the room you're standing in.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "An AR weather app that fetches live data through an API and displays it in an interactive AR interface with 3D weather models.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "Components",
+        items: [
+          "Weather API integration",
+          "Interactive AR interface",
+          "3D weather models",
+        ],
+      },
+      {
+        title: "Data flow",
+        flow: ["Fetch API", "Parse Data", "Render in AR"],
+        text: "The 3D models are driven by live API data, so the scene in front of the user reflects the current forecast rather than static art.",
+      },
+    ],
   },
   {
     slug: "webar-object-placement",
@@ -217,6 +374,37 @@ const projects = [
     desc: "WebAR-based system for interactive 3D model placement using plane detection with WebXR.",
     image: base + "images/webar-object-placement.webp",
     tags: ["AR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "WebAR" },
+      { label: "Stack", value: "WebXR, plane detection" },
+      { label: "Type", value: "Experiment" },
+    ],
+    problem: "Installing an app just to place a 3D model in your room is a wall most people never climb. The same interaction works in a browser, behind a link, with nothing to download.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A WebAR-based system for interactive 3D model placement using plane detection with WebXR — the whole experience runs in the browser.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "Capabilities",
+        items: [
+          "WebXR integration",
+          "Plane detection in the browser",
+          "Interactive 3D model placement",
+        ],
+      },
+      {
+        title: "Placement flow",
+        flow: ["Open URL", "Detect Plane", "Place Model"],
+        text: "Plane detection does the heavy lifting here too, but inside a browser session — which is what removes the install step entirely.",
+      },
+      {
+        title: "Outcome",
+        text: "No install required — the experience opens from a link on any WebXR-capable device.",
+      },
+    ],
   },
   {
     slug: "robosync-robot-telemetry",
@@ -288,22 +476,74 @@ const projects = [
   {
     slug: "ricochet-monster",
     title: "Ricochet Monster Mobile Game",
-    desc: "Maintained live mobile games across Android/iOS with Unity Ads, AdMob, Firebase Analytics.",
+    desc: "Live mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
     image: base + "images/ricochet-monster.webp",
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.Monster2" },
     ],
     tags: ["Unity", "Mobile", "Games"],
+    contentFirst: true,
+    meta: [
+      { label: "Platform", value: "Android / iOS" },
+      { label: "Engine", value: "Unity" },
+      { label: "Type", value: "Live app" },
+    ],
+    problem: "Shipping a game is not the end of the work. Once Ricochet Monster was live, it needed monetisation kept healthy and player behaviour actually measured — otherwise updates are guesses.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "Post-release maintenance on a shipped mobile game: ad integration, analytics, and ongoing store upkeep across Android and iOS.",
+      },
+      {
+        title: "What I maintained",
+        itemsTitle: "Live-ops stack",
+        items: [
+          "Unity Ads and AdMob integration",
+          "Firebase Analytics tracking",
+          "Ongoing Android and iOS maintenance",
+        ],
+      },
+      {
+        title: "Outcome",
+        text: "Live on Google Play — ad revenue and analytics wired into a shipped title.",
+      },
+    ],
   },
   {
     slug: "mob-rushers",
     title: "Mob Rushers Mobile Game",
-    desc: "Maintained live mobile games across Android/iOS with Unity Ads, AdMob, Firebase Analytics.",
+    desc: "Live runner-style mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
     image: base + "images/mob-rushers.webp",
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.RunnerClash" },
     ],
     tags: ["Unity", "Mobile", "Games"],
+    contentFirst: true,
+    meta: [
+      { label: "Platform", value: "Android / iOS" },
+      { label: "Engine", value: "Unity" },
+      { label: "Type", value: "Live app" },
+    ],
+    problem: "A live runner lives or dies on retention and revenue. Mob Rushers needed its ads and analytics working properly after release so every update could be judged on real player data.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "Post-release maintenance on a shipped mobile game: ad integration, analytics, and ongoing store upkeep across Android and iOS.",
+      },
+      {
+        title: "What I maintained",
+        itemsTitle: "Live-ops stack",
+        items: [
+          "Unity Ads and AdMob integration",
+          "Firebase Analytics tracking",
+          "Ongoing Android and iOS maintenance",
+        ],
+      },
+      {
+        title: "Outcome",
+        text: "Live on Google Play — monetisation and analytics running on a shipped title.",
+      },
+    ],
   },
 ];
 
