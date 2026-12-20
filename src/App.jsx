@@ -117,15 +117,19 @@ function WhoIAm() {
             <a href="https://www.upwork.com/freelancers/~01316287666907ead0?mp_source=share" target="_blank" rel="noopener noreferrer" style={{ color: "var(--cyan)" }}>Upwork</a>
           </div>
         </div>
-        <Stat icon={<Briefcase />} value="3+" label="Years Experience" />
-        <Stat icon={<Code2 />} value="20+" label="Projects Completed" />
+        <div className="aboutSide">
+          <Stat icon={<Briefcase />} value="3+" label="Years Experience" />
+          <Stat icon={<Code2 />} value="20+" label="Projects Completed" />
+          <Stat small icon={<MapPin />} value="Islamabad" label="Pakistan" />
+          <Stat small icon={<Cpu />} value="XR / AR / VR" label="Focus Areas" />
+        </div>
       </div>
     </section>
   );
 }
 
-function Stat({ icon, value, label }) {
-  return <div className="stat"><span>{icon}</span><h3>{value}</h3><p>{label}</p></div>;
+function Stat({ icon, value, label, small = false }) {
+  return <div className={`stat${small ? " statSmall" : ""}`}><span>{icon}</span><h3>{value}</h3><p>{label}</p></div>;
 }
 
 function Skills() {
@@ -181,7 +185,7 @@ function Portfolio({ onOpen }) {
               className="projectGridItem"
               key={project.slug}
               layout
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.24, ease: "easeOut" }}
@@ -190,6 +194,19 @@ function Portfolio({ onOpen }) {
             </motion.div>
           ))}
         </AnimatePresence>
+        {activeTag === "All" && visibleProjects.length % 3 !== 0 && (
+          <a
+            className="projectMoreTile"
+            href="https://github.com/uzair045678"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="moreTileLabel">GITHUB</span>
+            <strong>More projects on GitHub</strong>
+            <span>Browse repositories and code.</span>
+            <em>github.com/uzair045678 <ArrowRight size={16} /></em>
+          </a>
+        )}
       </motion.div>
     </section>
   );
@@ -232,8 +249,8 @@ function FeaturedProjects({ onOpen }) {
           <motion.article
             className="videoCard"
             key={project.slug}
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ scale: 0.96 }}
+            whileInView={{ scale: 1 }}
             whileHover={{ y: -8 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.24, ease: "easeOut" }}
@@ -375,12 +392,12 @@ nav a { min-height: 44px; padding: 8px 4px; display: inline-flex; align-items: c
 nav a:hover, nav a:focus-visible { color: var(--cyan); }
 nav a.active { color: var(--cyan); position: relative; }
 nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-.hero { min-height: 88vh; display: grid; grid-template-columns: 1.05fr .95fr; gap: 80px; align-items: center; }
+.hero { min-height: 80vh; display: grid; grid-template-columns: 1.05fr .95fr; gap: 80px; align-items: center; }
 .hero h1 { font-size: clamp(44px, 6vw, 78px); margin: 0; }
 .hero h2 { font-size: clamp(26px, 4vw, 42px); margin: 8px 0 20px; }
 .typeCursor { color: var(--cyan); font-weight: 400; animation: caretBlink 1s step-end infinite; }
 @keyframes caretBlink { 50% { opacity: 0; } }
-.hero p { max-width: 650px; color: var(--text); line-height: 1.8; font-weight: 600; }
+.hero p { max-width: 650px; color: #d4d4d4; line-height: 1.8; font-weight: 500; font-size: 17px; }
 .heroImageWrap { position: relative; justify-self: center; width: min(430px, 82vw); aspect-ratio: 1; border-radius: 50%; padding: 7px; background: var(--cyan); box-shadow: 0 0 38px rgba(0,255,240,.7); }
 .openToWorkBadge { position: absolute; top: 18px; right: 18px; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 2px solid var(--cyan); border-radius: 999px; background: var(--cyan); color: #050505; box-shadow: 0 0 28px rgba(0,255,240,.55); font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: .4px; white-space: nowrap; }
 .openToWorkDot { width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; background: #050505; box-shadow: 0 0 0 4px rgba(5,5,5,.12); }
@@ -398,10 +415,13 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .primary { background: var(--cyan); color: #000; box-shadow: 0 0 25px rgba(0,255,240,.65); }
 .outline { color: var(--cyan); background: transparent; }
 .about { background: #080808; }
-.aboutGrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 22px; max-width: 1050px; margin: auto; }
+.aboutGrid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; max-width: 1050px; margin: auto; }
 .aboutGrid > * { min-width: 0; }
+.aboutSide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 22px; min-width: 0; }
+.stat.statSmall { padding: 22px 12px; }
+.stat.statSmall h3 { font-size: 21px; letter-spacing: .2px; white-space: nowrap; }
 .aboutCard, .stat, .skillCard, .projectCard, .videoCard { background: linear-gradient(145deg, var(--card), #0b0b0b); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; }
-.aboutCard.large { grid-row: span 2; padding: 32px; }
+.aboutCard.large { padding: 32px; }
 .aboutCard p { color: var(--muted); line-height: 1.8; }
 .contactLine { margin-top: 16px; padding: 12px 14px; background: var(--card2); border-radius: 8px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; overflow-wrap: anywhere; font-size: 14px; }
 .contactLine svg { flex: 0 0 auto; color: var(--cyan); }
@@ -434,20 +454,31 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .videoPlaceholder:hover .videoThumb { transform: scale(1.06); filter: brightness(.5); }
 /* Keeps the inline play button above the stretched card hit area. */
 .projectCard .videoPlaceholder, .projectCard video, .videoCard .videoBox { position: relative; z-index: 2; }
-.projectCard img, .projectCard .videoPlaceholder { width: 100%; height: 190px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.projectCard img, .projectCard .videoPlaceholder { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
 .projectCard video { width: 100%; border-radius: 12px; border: 1px solid var(--border); }
 .projectCard h3, .videoCard h3 { font-size: 22px; margin: 18px 0 8px; }
+.projectCard h3 { line-height: 1.15; min-height: 2.3em; }
 .projectCard p, .videoCard p { color: var(--muted); line-height: 1.6; }
 /* Card summaries stay at two lines; the full copy lives in the modal. */
-.projectCardDesc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.projectCardDesc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.2em; }
 .viewProject { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); color: var(--cyan); font-size: 14px; font-weight: 700; letter-spacing: .5px; }
 .viewProject svg { width: 17px; height: 17px; transition: transform .3s; }
 .projectCard:hover .viewProject svg, .videoCard:hover .viewProject svg { transform: translateX(4px); }
+.projectMoreTile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px; border: 1px dashed rgba(0,255,240,.3); border-radius: 16px; text-align: center; color: var(--text); transition: .3s; }
+.projectMoreTile:hover { border-color: var(--cyan); background: rgba(0,255,240,.04); box-shadow: 0 0 25px rgba(0,255,240,.12); }
+.projectMoreTile strong { font-size: 20px; }
+.projectMoreTile > span:not(.moreTileLabel) { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.projectMoreTile em { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--cyan); font-style: normal; font-weight: 700; font-size: 14px; letter-spacing: .3px; }
+.moreTileLabel { color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: 3px; }
 .modalBackdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 5vh 4vw; background: rgba(0,0,0,.82); backdrop-filter: blur(8px); }
 .modalPanel { position: relative; display: flex; flex-direction: column; width: min(1250px, 88vw); max-height: 90vh; background: linear-gradient(160deg, #121212, #080808); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 0 60px rgba(0,255,240,.14); overflow: hidden; }
 .modalClose { position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(5,5,5,.75); border: 1px solid var(--border); border-radius: 50%; color: var(--cyan); cursor: pointer; transition: .25s; }
 .modalClose:hover { background: var(--cyan); color: #000; transform: rotate(90deg); }
-.modalScroll { overflow-y: auto; overscroll-behavior: contain; padding: 44px clamp(20px, 4vw, 52px) 36px; }
+.modalScroll { overflow-y: auto; overscroll-behavior: contain; padding: 44px clamp(20px, 4vw, 52px) 36px; scrollbar-width: thin; scrollbar-color: rgba(0,255,240,.35) transparent; }
+.modalScroll::-webkit-scrollbar { width: 8px; }
+.modalScroll::-webkit-scrollbar-track { background: transparent; }
+.modalScroll::-webkit-scrollbar-thumb { background: rgba(0,255,240,.32); border-radius: 999px; }
+.modalScroll::-webkit-scrollbar-thumb:hover { background: rgba(0,255,240,.55); }
 .modalHeader h2 { font-size: clamp(30px, 3.8vw, 46px); margin: 0 0 14px; line-height: 1.15; padding-right: 56px; }
 .modalDesc { color: var(--muted); line-height: 1.7; font-size: 19px; margin: 0; max-width: 78ch; }
 .modalHero { margin: 30px 0 6px; }
@@ -499,8 +530,11 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .playIcon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: white; opacity: .8; pointer-events: none; transition: .3s; width: 56px; height: 56px; }
 .contact { background: #050505; }
 .contactForm { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1050px; margin: auto; }
+.videoCard { background: linear-gradient(145deg, #0f1c1b, #0b0b0b); border-color: rgba(0,255,240,.17); }
 .inputGroup { display: grid; gap: 22px; }
-input, textarea { width: 100%; background: #121212; color: white; border: 1.5px solid var(--cyan); border-radius: 18px; padding: 22px; font-size: 16px; outline: none; }
+input, textarea { width: 100%; background: #101414; color: white; border: 1.5px solid rgba(0,255,240,.22); border-radius: 18px; padding: 22px; font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+input::placeholder, textarea::placeholder { color: #7b8a8a; }
+input:focus, textarea:focus { border-color: var(--cyan); background: #0d1212; box-shadow: 0 0 0 3px rgba(0,255,240,.12), 0 0 22px rgba(0,255,240,.12); }
 textarea { min-height: 248px; resize: vertical; }
 .messageGroup { display: grid; gap: 26px; justify-items: center; }
 .formStatus { margin: 0; color: var(--cyan); text-align: center; }
@@ -510,6 +544,9 @@ footer { background: linear-gradient(180deg, rgba(0,255,240,.06), rgba(17,17,17,
 footer .socials { justify-content: center; margin-top: 0; }
 .footerLinks { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin: 24px 0 34px; }
 footer p { margin: 0; }
+@media (min-width: 981px) and (max-width: 1120px) {
+  .stat.statSmall h3 { font-size: 17px; }
+}
 @media (max-width: 980px) {
   .navbar { padding: 18px 6%; flex-direction: column; gap: 18px; }
   nav { gap: 18px; flex-wrap: wrap; justify-content: center; }
@@ -535,7 +572,8 @@ footer p { margin: 0; }
   .modalBackdrop { padding: 0; place-items: stretch; }
   .modalPanel { width: 100%; max-height: 100vh; height: 100%; border-radius: 0; border: 0; }
   .modalScroll { padding: 34px 20px 28px; }
-  .modalHeader h2 { padding-right: 0; font-size: 30px; }
+  .modalHeader h2 { padding-right: 56px; font-size: 30px; }
+  .stat.statSmall h3 { font-size: 16px; white-space: nowrap; }
   .modalMetaRow { grid-template-columns: 1fr; gap: 5px; padding: 14px 17px; }
   .modalMetaRow dt { padding-top: 0; }
   .modalNavBtn { max-width: 100%; }
