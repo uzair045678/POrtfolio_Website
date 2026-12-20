@@ -65,6 +65,17 @@ const projects = [
     tags: ["Unity", "VR"],
   },
   {
+    // TODO: replace desc/details with real project copy — what the tour covers,
+    // which languages, seated vs room-scale, and any demo link. The current
+    // text is only what profile.html already claims about this project.
+    slug: "virtual-hajj-tour",
+    title: "Virtual Hajj VR Tour",
+    desc: "Multilingual Unreal Engine VR experience.",
+    details: "A multilingual Unreal Engine VR experience built in Unreal Engine.",
+    image: base + "images/virtual-hajj-tour.webp",
+    tags: ["Unreal Engine", "VR"],
+  },
+  {
     slug: "endless-runner-ue5",
     title: "Endless Runner Game (Unreal Engine 5)",
     desc: "UE5 endless runner with dynamic obstacle generation and power-ups.",
@@ -78,14 +89,6 @@ const projects = [
     desc: "Dynamic image target recognition platform with cloud-backed recognition and OpenCV-based validation. Users can upload AR image targets at runtime and choose the content rendered on them (currently supports video).",
     image: base + "images/ar-media-platform.webp",
     tags: ["Unity", "AR"],
-  },
-  {
-    slug: "homecare-safety-vr",
-    title: "HomeCare Safety VR Simulator",
-    desc: "Unity VR simulator with Convai integration for interactive home safety hazard detection and AI training.",
-    image: base + "images/homecare-vr.webp",
-    video: base + "videos/HomeCare_Safety_VR_3.mp4",
-    tags: ["Unity", "VR", "AI"],
   },
   {
     slug: "ar-measurement-app",

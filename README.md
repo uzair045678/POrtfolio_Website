@@ -59,4 +59,4 @@ npm run lint
 ## Notes
 
 - The site is deployed under the base path `/POrtfolio_Website/` (set in `vite.config.js`), so it works on GitHub Pages.
-- The 3D avatar model is large (~14 MB) and is loaded lazily after the page finishes loading.
+- The 3D avatar model is large (~2.6 MB) and is loaded lazily after the page finishes loading.
