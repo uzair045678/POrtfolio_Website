@@ -107,11 +107,37 @@ const projects = [
   {
     slug: "multiplayer-helicopter-simulator",
     title: "Multiplayer Helicopter Simulator (Unreal Engine 5)",
-    desc: "UE5 multiplayer VR helicopter simulator with server-authoritative flight controls and realistic physics. I also implemented player seat assignment, detachment, and ownership transfer from pilot to co-pilot using C++ and Blueprints.",
-    contribution: "Implemented player seat assignment, detachment, and ownership transfer from pilot to co-pilot using C++ and Blueprints.",
+    desc: "Server-authoritative multiplayer VR helicopter sim with pilot-to-co-pilot control handover.",
     image: base + "images/helicopter.webp",
     video: base + "videos/Helicopter_Simulator_3.mp4",
     tags: ["Unreal Engine", "VR", "Multiplayer"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unreal Engine 5" },
+      { label: "Stack", value: "C++, Blueprints" },
+      { label: "Networking", value: "Server-authoritative multiplayer" },
+    ],
+    problem: "A VR helicopter has two crew in the same aircraft, but only one headset can drive the flight controls at a time. Control has to hand over between pilot and co-pilot without the aircraft desyncing or the server losing track of who owns it.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A UE5 multiplayer VR helicopter simulator with realistic flight physics. Seat assignment, detachment, and control ownership are handled explicitly instead of being assumed, so both headsets agree on the state of the aircraft.",
+      },
+      {
+        title: "My contribution",
+        itemsTitle: "What I built (C++ / Blueprints)",
+        items: [
+          "Player seat assignment and detachment",
+          "Ownership transfer from pilot to co-pilot",
+          "Server-authoritative flight controls",
+        ],
+      },
+      {
+        title: "Control flow",
+        flow: ["Seat Assignment", "Pilot Controls", "Ownership Transfer", "Co-Pilot Controls"],
+        text: "The server decides who sits where and who owns the controls, which is what keeps a two-player crew in the same aircraft coherent.",
+      },
+    ],
   },
   {
     slug: "immersive-mecanno-vr",
@@ -143,9 +169,26 @@ const projects = [
   {
     slug: "ar-media-platform",
     title: "AR Media Platform",
-    desc: "Dynamic image target recognition platform with cloud-backed recognition and OpenCV-based validation. Users can upload AR image targets at runtime and choose the content rendered on them (currently supports video).",
+    desc: "Upload AR image targets at runtime and choose what plays on them — cloud recognition with OpenCV validation.",
     image: base + "images/ar-media-platform.webp",
     tags: ["Unity", "AR"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unity" },
+      { label: "Stack", value: "C#, OpenCV, cloud recognition" },
+    ],
+    problem: "Image targets in an AR app are usually fixed when the build is compiled, so adding one means shipping an update. This platform moves target creation to runtime: users upload a target while the app is running and decide what it renders.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A dynamic image target recognition platform with cloud-backed recognition. An uploaded target is validated locally, then recognised in the camera feed and bound to the content the user chose.",
+      },
+      {
+        title: "How a target gets added",
+        flow: ["Runtime Upload", "OpenCV Validation", "Cloud Recognition", "Content Rendered"],
+        text: "The user picks what the target renders once it is recognised — content rendering currently supports video.",
+      },
+    ],
   },
   {
     slug: "ar-measurement-app",
@@ -178,20 +221,69 @@ const projects = [
   {
     slug: "robosync-robot-telemetry",
     title: "RoboSync — Real-Time Robot Control & Telemetry System",
-    desc: "Unity-based PC application for controlling Arduino robots, synchronizing live battle telemetry, supporting local multiplayer through Mirror Networking, and integrating Firebase Realtime Database for communication between physical robots and the application.",
+    desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
     image: base + "images/robot-simulation.webp",
     tags: ["Unity", "Multiplayer", "Simulation"],
+    contentFirst: true,
+    meta: [
+      { label: "Engine", value: "Unity" },
+      { label: "Stack", value: "C#, Mirror, Firebase Realtime Database" },
+      { label: "Hardware", value: "Arduino robots" },
+    ],
+    problem: "Physical robots and the desktop application that drives them are separate systems. Control commands and live battle telemetry have to cross between hardware and software in real time, and local multiplayer needs both sides in sync.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "A Unity-based PC application that controls Arduino robots and keeps live battle telemetry synchronised through Firebase Realtime Database, with local multiplayer over Mirror Networking.",
+      },
+      {
+        title: "What I built",
+        itemsTitle: "System components",
+        items: [
+          "Unity-based PC application for robot control",
+          "Live battle telemetry synchronisation",
+          "Local multiplayer through Mirror Networking",
+          "Firebase Realtime Database link between the physical robots and the application",
+        ],
+      },
+      {
+        title: "Data flow",
+        flow: ["Unity PC App", "Firebase Realtime DB", "Arduino Robot", "Live Telemetry"],
+        text: "Firebase carries messages in both directions, so the application and the physical robots stay on the same state.",
+      },
+    ],
   },
   {
     slug: "color-connect-line-puzzle",
     title: "Color Connect – Line Puzzle",
-    desc: "Android puzzle game with 10k+ downloads, optimized load times by 20% with Unity Ads and Firebase Analytics.",
-    results: "10k+ downloads on Google Play, with load times optimized by 20% using Unity Ads and Firebase Analytics.",
+    desc: "Android puzzle game, 10k+ downloads, with load times cut by 20% through Unity Ads and Firebase Analytics.",
     image: base + "images/color-connect.webp",
+    tags: ["Unity", "Mobile", "Games"],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.XRDigital.DotConnect" },
     ],
-    tags: ["Unity", "Mobile", "Games"],
+    contentFirst: true,
+    meta: [
+      { label: "Platform", value: "Android" },
+      { label: "Engine", value: "Unity" },
+      { label: "Store", value: "Google Play" },
+    ],
+    problem: "A live Android puzzle game with 10k+ downloads. Once it shipped, the priorities moved to startup time and monetisation — the game needed to start fast and fund itself through ads and analytics.",
+    sections: [
+      {
+        title: "The Solution",
+        text: "Optimised startup performance and integrated monetisation and analytics so the game could keep running on Google Play.",
+      },
+      {
+        title: "What I changed",
+        itemsTitle: "Focus areas",
+        items: ["Load-time optimisation", "Unity Ads integration", "Firebase Analytics"],
+      },
+      {
+        title: "Outcome",
+        text: "10k+ downloads on Google Play, with load times optimized by 20% using Unity Ads and Firebase Analytics.",
+      },
+    ],
   },
   {
     slug: "ricochet-monster",
@@ -226,15 +318,15 @@ const featured = [
   },
   {
     slug: "robosync-robot-telemetry",
-    title: "RoboSync — Real-Time Robot Control & Telemetry",
-    desc: "Unity PC app for controlling Arduino robots with live battle telemetry, Mirror Networking multiplayer, and Firebase integration.",
+    title: "RoboSync — Real-Time Robot Control & Telemetry System",
+    desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
     image: base + "images/robot-simulation.webp",
     tags: ["Unity", "Multiplayer", "Simulation"],
   },
   {
     slug: "ar-media-platform",
     title: "AR Media Platform",
-    desc: "Dynamic image target recognition platform with cloud-backed recognition and OpenCV-based validation. Users can upload AR image targets at runtime and choose the content rendered on them (currently supports video).",
+    desc: "Upload AR image targets at runtime and choose what plays on them — cloud recognition with OpenCV validation.",
     image: base + "images/ar-media-platform.webp",
     tags: ["Unity", "AR"],
   },
