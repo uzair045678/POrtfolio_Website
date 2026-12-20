@@ -448,30 +448,44 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .modalClose { position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(5,5,5,.75); border: 1px solid var(--border); border-radius: 50%; color: var(--cyan); cursor: pointer; transition: .25s; }
 .modalClose:hover { background: var(--cyan); color: #000; transform: rotate(90deg); }
 .modalScroll { overflow-y: auto; overscroll-behavior: contain; padding: 44px clamp(20px, 4vw, 52px) 36px; }
-.modalHeader h2 { font-size: clamp(26px, 3.4vw, 40px); margin: 0 0 12px; line-height: 1.15; padding-right: 56px; }
-.modalDesc { color: var(--muted); line-height: 1.75; font-size: 17px; margin: 0; max-width: 78ch; }
+.modalHeader h2 { font-size: clamp(30px, 3.8vw, 46px); margin: 0 0 14px; line-height: 1.15; padding-right: 56px; }
+.modalDesc { color: var(--muted); line-height: 1.7; font-size: 19px; margin: 0; max-width: 78ch; }
 .modalHero { margin: 30px 0 6px; }
 .modalHero img, .modalHero .videoPlaceholder { width: 100%; max-height: 52vh; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: #000; }
 .modalHero video { width: 100%; border-radius: 14px; border: 1px solid var(--border); background: #000; }
-.modalSection { margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.08); }
-.modalSectionTitle { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan); margin: 0 0 12px; }
-.modalSection p { color: var(--muted); line-height: 1.8; font-size: 16px; margin: 0; max-width: 82ch; }
-.modalList { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; max-width: 82ch; }
-.modalList li { position: relative; padding-left: 26px; color: var(--muted); line-height: 1.7; font-size: 16px; }
-.modalList li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px rgba(0,255,240,.7); }
+.modalSection { margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); }
+.modalSectionTitle { font-size: 16px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cyan); margin: 0 0 14px; }
+.modalSection p { color: var(--muted); line-height: 1.8; font-size: 18px; margin: 0; max-width: 82ch; }
+.modalList { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 82ch; }
+.modalList li { position: relative; padding-left: 28px; color: var(--muted); line-height: 1.7; font-size: 18px; }
+.modalList li::before { content: ""; position: absolute; left: 0; top: .66em; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px rgba(0,255,240,.7); }
+.modalSubTitle { font-size: 17px; font-weight: 700; letter-spacing: .4px; color: #fff; margin: 24px 0 14px; }
+.modalMeta { display: grid; gap: 1px; margin: 26px 0 0; padding: 0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; overflow: hidden; }
+.modalMetaRow { display: grid; grid-template-columns: minmax(104px, 170px) 1fr; gap: 18px; padding: 15px 20px; background: #0d0d0d; }
+.modalMetaRow dt { margin: 0; color: var(--cyan); font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding-top: 3px; }
+.modalMetaRow dd { margin: 0; color: #e8e8e8; font-size: 17px; line-height: 1.6; }
+.modalFlow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.modalFlowStep { display: inline-flex; align-items: center; gap: 8px; }
+.modalFlowChip { display: inline-flex; align-items: center; padding: 11px 18px; border: 1px solid rgba(0,255,240,.35); border-radius: 9px; background: rgba(0,255,240,.07); color: #e8fbfa; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.modalFlowArrow { color: var(--cyan); flex: none; width: 18px; height: 18px; opacity: .75; }
+.modalTail { margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); }
+.modalTail .modalHero { margin: 0; }
+.modalTail .tags { margin-top: 24px; }
+/* Modal tag chips are bumped locally; .tags is shared with the Skills grid. */
+.modalHeader .tags span, .modalTail .tags span { font-size: 15px; padding: 10px 15px; }
 .modalGallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 .modalFigure { margin: 0; }
 .modalFigure img, .modalFigure video { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #000; }
-.modalFigure figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.modalFigure figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
 .modalLinks { display: flex; flex-wrap: wrap; gap: 12px; }
-.modalLink { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 11px 20px; background: #1c1c1c; border: 1px solid var(--border); border-radius: 10px; color: var(--cyan); font-weight: 700; font-size: 14px; transition: .25s; }
+.modalLink { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 13px 22px; background: #1c1c1c; border: 1px solid var(--border); border-radius: 10px; color: var(--cyan); font-weight: 700; font-size: 16px; transition: .25s; }
 .modalLink:hover { background: rgba(0,255,240,.12); }
 .modalNav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.08); }
-.modalNavBtn { display: inline-flex; align-items: center; gap: 10px; max-width: 46%; padding: 12px 16px; background: #1a1a1a; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: .25s; }
+.modalNavBtn { display: inline-flex; align-items: center; gap: 10px; max-width: 46%; padding: 13px 18px; background: #1a1a1a; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font: inherit; font-size: 16px; text-align: left; cursor: pointer; transition: .25s; }
 .modalNavBtn.next { text-align: right; }
 .modalNavBtn:hover { border-color: var(--border); color: var(--cyan); }
 .modalNavBtn span { display: flex; flex-direction: column; min-width: 0; }
-.modalNavBtn small { color: var(--muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+.modalNavBtn small { color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
 .modalNavBtn svg { flex: 0 0 auto; width: 20px; height: 20px; }
 .modalNavBtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .featured { background: radial-gradient(circle at center, rgba(0,255,240,.06), transparent 45%), #050505; }
@@ -521,7 +535,9 @@ footer p { margin: 0; }
   .modalBackdrop { padding: 0; place-items: stretch; }
   .modalPanel { width: 100%; max-height: 100vh; height: 100%; border-radius: 0; border: 0; }
   .modalScroll { padding: 34px 20px 28px; }
-  .modalHeader h2 { padding-right: 0; font-size: 26px; }
+  .modalHeader h2 { padding-right: 0; font-size: 30px; }
+  .modalMetaRow { grid-template-columns: 1fr; gap: 5px; padding: 14px 17px; }
+  .modalMetaRow dt { padding-top: 0; }
   .modalNavBtn { max-width: 100%; }
   input, textarea { border-radius: 14px; padding: 18px; }
 }

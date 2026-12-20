@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X, ArrowRight } from "lucide-react";
 import { FaGooglePlay } from "react-icons/fa";
 import LazyVideo from "./LazyVideo.jsx";
 import { projectList } from "./projects.js";
@@ -12,6 +12,70 @@ function Section({ title, children }) {
       <h3 className="modalSectionTitle">{title}</h3>
       {children}
     </section>
+  );
+}
+
+function MetaGrid({ meta }) {
+  return (
+    <dl className="modalMeta">
+      {meta.map(({ label, value }) => (
+        <div className="modalMetaRow" key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function TagList({ tags }) {
+  return (
+    <div className="tags" aria-label="Project technologies">
+      {tags.map((tag) => <span key={tag}>{tag}</span>)}
+    </div>
+  );
+}
+
+function HeroMedia({ project }) {
+  if (!project.video && !project.image) return null;
+  return (
+    <div className="modalHero">
+      {project.video ? (
+        <LazyVideo src={project.video} poster={project.image} title={project.title} />
+      ) : (
+        <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+      )}
+    </div>
+  );
+}
+
+function Flow({ steps, label }) {
+  return (
+    <ol className="modalFlow" aria-label={label}>
+      {steps.map((step, index) => (
+        <li className="modalFlowStep" key={step}>
+          <span className="modalFlowChip">{step}</span>
+          {index < steps.length - 1 ? <ArrowRight className="modalFlowArrow" aria-hidden="true" /> : null}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function RichSection({ section }) {
+  return (
+    <Section title={section.title}>
+      {section.text ? <p>{section.text}</p> : null}
+      {section.flow?.length ? <Flow steps={section.flow} /> : null}
+      {section.items?.length ? (
+        <>
+          {section.itemsTitle ? <h4 className="modalSubTitle">{section.itemsTitle}</h4> : null}
+          <ul className="modalList">
+            {section.items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </>
+      ) : null}
+    </Section>
   );
 }
 
@@ -32,6 +96,10 @@ function LinkList({ links }) {
 
 function ModalBody({ project, onClose, onNavigate }) {
   const reduceMotion = useReducedMotion();
+
+  // `contentFirst` keeps the hero video and tag chips at the end of the modal,
+  // so a project with a long case study leads with its written content.
+  const tail = Boolean(project.contentFirst);
 
   const index = projectList.findIndex((item) => item.slug === project.slug);
   const previous = index > 0 ? projectList[index - 1] : null;
@@ -65,24 +133,22 @@ function ModalBody({ project, onClose, onNavigate }) {
           <header className="modalHeader">
             <h2 id={`modalTitle-${project.slug}`}>{project.title}</h2>
             <p className="modalDesc">{project.details || project.desc}</p>
-            {project.tags?.length ? (
-              <div className="tags" aria-label="Project technologies">
-                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
-            ) : null}
+            {!tail && project.tags?.length ? <TagList tags={project.tags} /> : null}
           </header>
 
-          <div className="modalHero">
-            {project.video ? (
-              <LazyVideo src={project.video} poster={project.image} title={project.title} />
-            ) : project.image ? (
-              <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
-            ) : null}
-          </div>
+          {tail ? null : <HeroMedia project={project} />}
+
+          {project.meta?.length ? <MetaGrid meta={project.meta} /> : null}
 
           {project.problem ? (
             <Section title="Problem"><p>{project.problem}</p></Section>
           ) : null}
+
+          {project.sections?.length
+            ? project.sections.map((section) => <RichSection key={section.title} section={section} />)
+            : null}
+
+          {project.metaTail?.length ? <MetaGrid meta={project.metaTail} /> : null}
 
           {project.features?.length ? (
             <Section title="Features">
@@ -128,6 +194,13 @@ function ModalBody({ project, onClose, onNavigate }) {
 
           {project.links?.length ? (
             <Section title="Links"><LinkList links={project.links} /></Section>
+          ) : null}
+
+          {tail ? (
+            <div className="modalTail">
+              <HeroMedia project={project} />
+              {project.tags?.length ? <TagList tags={project.tags} /> : null}
+            </div>
           ) : null}
 
           <nav className="modalNav" aria-label="Project navigation">
