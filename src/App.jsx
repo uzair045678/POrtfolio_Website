@@ -23,7 +23,7 @@ import { projectList, featuredProjects } from "./projects.js";
 const base = import.meta.env.BASE_URL || "/";
 
 const projectType = (project) => project?.meta?.find((item) => item.label === "Type")?.value;
-const projectProblem = (project) => project?.problem || project?.desc || "";
+const projectProblem = (project) => project?.teaser || project?.problem || project?.desc || "";
 
 const skills = [
   { icon: <Gamepad2 />, title: "Engines & Languages", items: ["Unity (2D/3D, AR, VR)", "Unreal Engine (BP, C++)", "C#", "C++", "Python"] },
@@ -253,9 +253,9 @@ function FeaturedProjects({ onOpen }) {
       <p className="label">FEATURED</p>
       <h2 className="sectionTitle">Featured <span>Projects</span></h2>
       <div className="videoGrid">
-        {featuredProjects.map((project) => {
-          const full = projectList.find((item) => item.slug === project.slug);
-          const type = projectType(full ?? project);
+        {featuredProjects.map((featured) => {
+          const project = projectList.find((item) => item.slug === featured.slug) ?? featured;
+          const type = projectType(project);
           return (
             <motion.article
               className="videoCard"
@@ -276,7 +276,7 @@ function FeaturedProjects({ onOpen }) {
               {type ? <span className="projectTypeBadge">{type}</span> : null}
               <h3>{project.title}</h3>
               <span className="projectProblemLabel">Problem</span>
-              <p className="projectCardDesc">{projectProblem(full ?? project)}</p>
+              <p className="projectCardDesc">{projectProblem(project)}</p>
               <div className="tags" aria-label="Project technologies">
                 {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
@@ -476,7 +476,7 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .categoryFilter.active { background: var(--cyan); border-color: var(--cyan); color: #050505; box-shadow: 0 0 22px rgba(0,255,240,.28); }
 .projectGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .projectGridItem { display: block; height: 100%; min-width: 0; }
-.projectCard, .videoCard { padding: 24px; transition: .3s; }
+.projectCard, .videoCard { padding: 28px; transition: .3s; }
 .projectCard { height: 100%; }
 .projectCard, .videoCard { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; }
 .cardHitArea { position: absolute; inset: 0; z-index: 1; border: 0; border-radius: inherit; padding: 0; background: transparent; cursor: pointer; }
@@ -490,16 +490,17 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .projectCard .videoPlaceholder, .projectCard video, .videoCard .videoBox { position: relative; z-index: 2; }
 .projectCard img, .projectCard .videoPlaceholder { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
 .projectCard video { width: 100%; border-radius: 12px; border: 1px solid var(--border); }
-.projectCard h3, .videoCard h3 { font-size: 22px; margin: 10px 0 8px; line-height: 1.15; min-height: 2.3em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; transition: color .3s; }
+.projectCard h3, .videoCard h3 { font-size: clamp(24px, 1.9vw, 27px); margin: 16px 0 14px; line-height: 1.2; min-height: 2.4em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; transition: color .3s; }
 .projectCard:hover h3, .videoCard:hover h3 { color: var(--cyan); }
 .projectMedia { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
 .projectMedia:has(> video) { aspect-ratio: auto; }
-.projectTypeBadge { align-self: flex-start; display: inline-flex; align-items: center; margin-top: 14px; padding: 5px 10px; border: 1px solid rgba(0,255,240,.35); border-radius: 999px; background: rgba(0,255,240,.07); color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-.projectProblemLabel { display: block; margin: 0 0 4px; color: var(--cyan); font-size: 10.5px; font-weight: 800; letter-spacing: 2.5px; line-height: 1.2; text-transform: uppercase; }
+.projectTypeBadge { align-self: flex-start; display: inline-flex; align-items: center; margin-top: 20px; padding: 6px 12px; border: 1px solid rgba(0,255,240,.35); border-radius: 999px; background: rgba(0,255,240,.07); color: var(--cyan); font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.projectProblemLabel { display: block; margin: 0 0 8px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 2.6px; line-height: 1.2; text-transform: uppercase; }
 .projectCard p, .videoCard p { color: var(--muted); line-height: 1.6; }
-/* Card summaries stay at two lines; the full copy lives in the modal. */
-.projectCardDesc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.2em; }
-.viewProject { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); color: var(--cyan); font-size: 14px; font-weight: 700; letter-spacing: .5px; }
+/* Card teasers stay at two lines; the full problem lives in the modal. */
+.projectCardDesc { margin: 0; font-size: 15.5px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.2em; }
+.projectCard .tags, .videoCard .tags { margin: 22px 0; }
+.viewProject { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); color: var(--cyan); font-size: 14.5px; font-weight: 700; letter-spacing: .4px; }
 .viewProject svg { width: 17px; height: 17px; transition: transform .3s; }
 .projectCard:hover .viewProject svg, .videoCard:hover .viewProject svg { transform: translateX(4px); }
 .projectMoreTile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px; border: 1px dashed rgba(0,255,240,.3); border-radius: 16px; text-align: center; color: var(--text); transition: .3s; }
@@ -585,6 +586,9 @@ footer .socials { justify-content: center; margin-top: 0; }
 footer p { margin: 0; }
 @media (min-width: 981px) and (max-width: 1120px) {
   .stat.statSmall h3 { font-size: 17px; }
+}
+@media (min-width: 981px) and (max-width: 1520px) {
+  .projectGrid, .videoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
   .navbar { padding: 18px 6%; flex-direction: column; gap: 18px; }

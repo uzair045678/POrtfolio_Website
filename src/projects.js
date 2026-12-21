@@ -5,8 +5,9 @@ const base = import.meta.env.BASE_URL || "/";
  * case-study modal. This is the only file you need to edit to change a
  * project's content — every card and modal reads from here.
  *
- * Required: slug, title, desc, tags, image
- *   desc  = short summary, shown on the card (clamped to 2 lines)
+ * Required: slug, title, desc, teaser, tags, image
+ *   desc   = short summary, shown as the modal intro when `details` is absent
+ *   teaser = problem hook shown on the card (clamped to 2 lines)
  *
  * Optional (each section is hidden when the field is absent):
  *   video         = modal hero video, defaults to the `image` poster
@@ -53,6 +54,7 @@ const projects = [
     slug: "homecare-safety-vr",
     title: "VR Home Caretaker Simulator",
     desc: "Training home-care professionals with VR and conversational AI.",
+    teaser: "Care workers must spot hazards and handle hard talks — a classroom can't.",
     image: base + "images/homecare-vr.webp",
     video: base + "videos/HomeCare_Safety_VR_3.mp4",
     tags: ["Unity", "VR", "AI"],
@@ -107,8 +109,9 @@ const projects = [
   },
   {
     slug: "multiplayer-helicopter-simulator",
-    title: "Multiplayer Helicopter Simulator (Unreal Engine 5)",
+    title: "Multiplayer Helicopter Simulator (UE5)",
     desc: "Server-authoritative multiplayer VR helicopter sim with pilot-to-co-pilot control handover.",
+    teaser: "Two crew share one VR helicopter, but only one can fly it at a time.",
     image: base + "images/helicopter.webp",
     video: base + "videos/Helicopter_Simulator_3.mp4",
     tags: ["Unreal Engine", "VR", "Multiplayer"],
@@ -145,6 +148,7 @@ const projects = [
     slug: "immersive-mecanno-vr",
     title: "Immersive Mecanno VR (FYP)",
     desc: "Mobile + VR app for assembling and disassembling LEGO/Mecanno models with snapping mechanics.",
+    teaser: "A model kit needs physical parts and a manual; every rebuild starts over.",
     image: base + "images/mecano-vr.webp",
     video: base + "videos/Immersive_Mecanno_VR_2.mp4",
     tags: ["Unity", "VR"],
@@ -184,6 +188,7 @@ const projects = [
     slug: "virtual-hajj-tour",
     title: "Virtual Hajj VR Tour",
     desc: "Multilingual Unreal Engine VR experience.",
+    teaser: "A Hajj tour must work across languages and for visitors who can't travel.",
     image: base + "images/virtual-hajj-tour.webp",
     tags: ["Unreal Engine", "VR"],
     contentFirst: true,
@@ -209,6 +214,7 @@ const projects = [
     slug: "endless-runner-ue5",
     title: "Endless Runner Game (Unreal Engine 5)",
     desc: "UE5 endless runner with dynamic obstacle generation and power-ups.",
+    teaser: "A hand-built runner level is fun once, then stale by the fifth run.",
     image: base + "images/runner-game.webp",
     video: base + "videos/EndlessRunnerGame_2.mp4",
     tags: ["Unreal Engine", "Games"],
@@ -248,6 +254,7 @@ const projects = [
     slug: "ar-media-platform",
     title: "AR Media Platform",
     desc: "Upload AR image targets at runtime and choose what plays on them — cloud recognition with OpenCV validation.",
+    teaser: "AR image targets are fixed at build time — adding one means a new build.",
     image: base + "images/ar-media-platform.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
@@ -273,6 +280,7 @@ const projects = [
     slug: "ar-measurement-app",
     title: "AR Measurement App",
     desc: "AR app that uses plane detection and spatial mapping to measure real-world objects and distances with high accuracy.",
+    teaser: "A tape needs you to reach the object; guessing the distance is unreliable.",
     image: base + "images/ar-measurement-app.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
@@ -307,6 +315,7 @@ const projects = [
     slug: "ar-portfolio-contact-card",
     title: "AR Portfolio Contact Card",
     desc: "Scannable AR contact card overlaying 3D portfolio content for interactive networking.",
+    teaser: "A printed card gets thrown away; it shows a name, not the work.",
     image: base + "images/ar-contact-card.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
@@ -341,6 +350,7 @@ const projects = [
     slug: "ar-weather-app",
     title: "AR Weather App",
     desc: "Fetches weather via API and displays it in an interactive AR interface with 3D weather models.",
+    teaser: "Forecasts are numbers on a flat screen; weather reads better at room scale.",
     image: base + "images/ar-weather.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
@@ -375,6 +385,7 @@ const projects = [
     slug: "webar-object-placement",
     title: "Web AR Object Placement",
     desc: "WebAR-based system for interactive 3D model placement using plane detection with WebXR.",
+    teaser: "Installing an app to place a 3D model is a wall most people never climb.",
     image: base + "images/webar-object-placement.webp",
     tags: ["AR"],
     contentFirst: true,
@@ -411,8 +422,9 @@ const projects = [
   },
   {
     slug: "robosync-robot-telemetry",
-    title: "RoboSync — Real-Time Robot Control & Telemetry System",
+    title: "RoboSync — Robot Control & Telemetry",
     desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
+    teaser: "Robots and the app driving them must share commands and telemetry live.",
     image: base + "images/robot-simulation.webp",
     tags: ["Unity", "Multiplayer", "Simulation"],
     contentFirst: true,
@@ -449,6 +461,7 @@ const projects = [
     slug: "color-connect-line-puzzle",
     title: "Color Connect – Line Puzzle",
     desc: "Android puzzle game, 10k+ downloads, with load times cut by 20% through Unity Ads and Firebase Analytics.",
+    teaser: "A live game with 10k+ downloads had to start faster and fund itself.",
     image: base + "images/color-connect.webp",
     tags: ["Unity", "Mobile", "Games"],
     links: [
@@ -482,6 +495,7 @@ const projects = [
     slug: "ricochet-monster",
     title: "Ricochet Monster Mobile Game",
     desc: "Live mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
+    teaser: "After launch, a live game needs ads and analytics kept healthy.",
     image: base + "images/ricochet-monster.webp",
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.Monster2" },
@@ -518,6 +532,7 @@ const projects = [
     slug: "mob-rushers",
     title: "Mob Rushers Mobile Game",
     desc: "Live runner-style mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
+    teaser: "A live runner lives on retention, so ads and analytics must keep working.",
     image: base + "images/mob-rushers.webp",
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.RunnerClash" },
@@ -563,7 +578,7 @@ const featured = [
   },
   {
     slug: "robosync-robot-telemetry",
-    title: "RoboSync — Real-Time Robot Control & Telemetry System",
+    title: "RoboSync — Robot Control & Telemetry",
     desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
     image: base + "images/robot-simulation.webp",
     tags: ["Unity", "Multiplayer", "Simulation"],
