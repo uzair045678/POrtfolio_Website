@@ -34,23 +34,6 @@ const base = import.meta.env.BASE_URL || "/";
  * Media paths must use `base + "..."` so the GitHub Pages sub-path resolves.
  */
 const projects = [
-  
-  /*
-  {
-    slug: "scratch-verify-entry",
-    title: "SCRATCH VERIFY ENTRY",
-    desc: "SCRATCH SHORT DESC",
-    details: "SCRATCH LONG DETAILS TEXT that is deliberately much longer than the short card description so we can confirm the modal prefers details over desc when both are present.",
-    problem: "SCRATCH PROBLEM",
-    features: ["SCRATCH FEATURE ONE", "SCRATCH FEATURE TWO", "SCRATCH FEATURE THREE"],
-    media: [
-      { src: base + "images/homecare-vr.webp", alt: "scratch a", caption: "SCRATCH CAPTION" },
-    ],
-    links: [{ label: "SCRATCH LINK", url: "https://example.com" }],
-    image: base + "images/homecare-vr.webp",
-    tags: ["Scratch"],
-  },
-  */
   {
     slug: "homecare-safety-vr",
     title: "VR Home Caretaker Simulator",
@@ -147,8 +130,8 @@ const projects = [
   },
   {
     slug: "immersive-mecanno-vr",
-    title: "Immersive Mecanno VR (FYP)",
-    desc: "Mobile + VR app for assembling and disassembling LEGO/Mecanno models with snapping mechanics.",
+    title: "Immersive Meccano VR (FYP)",
+    desc: "Mobile + VR app for assembling and disassembling LEGO/Meccano models with snapping mechanics.",
     teaser: "A model kit needs physical parts and a manual; every rebuild starts over.",
     image: base + "images/mecano-vr.webp",
     video: base + "videos/Immersive_Mecanno_VR_2.mp4",
@@ -159,17 +142,17 @@ const projects = [
       { label: "Stack", value: "C#, XR Interaction" },
       { label: "Type", value: "Final Year Project" },
     ],
-    problem: "Building a model kit means having the pieces, a flat surface and a manual on hand — and every rebuild starts from scratch. This project moves the same activity into VR, so a Mecanno model can be assembled, taken apart and rebuilt without any physical parts.",
+    problem: "Building a model kit means having the pieces, a flat surface and a manual on hand — and every rebuild starts from scratch. This project moves the same activity into VR, so a Meccano model can be assembled, taken apart and rebuilt without any physical parts.",
     sections: [
       {
         title: "The Solution",
-        text: "A mobile and VR app for assembling and disassembling LEGO/Mecanno models. Parts snap into place as they get close, so building feels physical without a physical kit.",
+        text: "A mobile and VR app for assembling and disassembling LEGO/Meccano models. Parts snap into place as they get close, so building feels physical without a physical kit.",
       },
       {
         title: "What I built",
         itemsTitle: "System components",
         items: [
-          "Assembly and disassembly of Mecanno models",
+          "Assembly and disassembly of Meccano models",
           "Snapping mechanics for part placement",
           "Dual mobile and VR builds",
         ],

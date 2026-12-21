@@ -107,8 +107,8 @@ function WhoIAm() {
           <p>
             I'm an XR &amp; Software Developer with 3+ years of experience building interactive applications, simulations, and real-time systems using Unity and Unreal Engine. I enjoy solving practical problems by combining existing technologies, APIs, networking, and immersive interfaces into complete working solutions.
           </p>
-          <div className="contactLine"><Mail size={16} /> uzair12ahmad34@gmail.com</div>
-          <div className="contactLine"><Phone size={16} /> +92-3341574422</div>
+          <div className="contactLine"><Mail size={16} /> <a className="contactLink" href="mailto:uzair12ahmad34@gmail.com">uzair12ahmad34@gmail.com</a></div>
+          <div className="contactLine"><Phone size={16} /> <a className="contactLink" href="tel:+923341574422">+92-3341574422</a></div>
           <div className="contactLine"><MapPin size={16} /> Islamabad, Pakistan</div>
           <div className="contactLine">
             <a href="https://www.linkedin.com/in/uzair-ahmad-mirza-b939a21a2/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--cyan)" }}>LinkedIn</a>
@@ -342,7 +342,9 @@ function Contact() {
 
   return (
     <section id="contact" className="section contact">
+      <p className="label">CONTACT</p>
       <h2 className="sectionTitle">Contact <span>Me</span></h2>
+      <p className="contactIntro">Have a project or role in mind? Send a message and I'll get back to you.</p>
       <form className="contactForm" action={`https://formsubmit.co/${CONTACT_EMAIL}`} method="POST" onSubmit={submit}>
         <div className="inputGroup">
           <label className="srOnly" htmlFor="contact-name">Full name</label>
@@ -459,6 +461,8 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .aboutCard p { color: var(--muted); line-height: 1.8; }
 .contactLine { margin-top: 16px; padding: 12px 14px; background: var(--card2); border-radius: 8px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; overflow-wrap: anywhere; font-size: 14px; }
 .contactLine svg { flex: 0 0 auto; color: var(--cyan); }
+.contactLink { color: var(--text); text-decoration: underline; text-decoration-color: rgba(0,255,240,.45); text-underline-offset: 3px; transition: color .2s; }
+.contactLink:hover { color: var(--cyan); }
 .stat { min-height: 150px; display: grid; place-items: center; text-align: center; padding: 22px; }
 .stat span { width: 42px; height: 42px; border-radius: 10px; background: rgba(0,255,240,.12); color: var(--cyan); display: grid; place-items: center; }
 .stat h3 { font-size: 30px; margin: 10px 0 0; }
@@ -569,6 +573,7 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .videoPlaceholder:hover .playIcon { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
 .playIcon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: white; opacity: .8; pointer-events: none; transition: .3s; width: 56px; height: 56px; }
 .contact { background: #050505; }
+.contactIntro { max-width: 560px; margin: 0 auto 42px; text-align: center; color: var(--muted); line-height: 1.7; }
 .contactForm { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1050px; margin: auto; }
 .videoCard { background: linear-gradient(145deg, #0f1c1b, #0b0b0b); border-color: rgba(0,255,240,.17); }
 .inputGroup { display: grid; gap: 22px; }

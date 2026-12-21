@@ -41,6 +41,14 @@ export default function useProjectRoute() {
     };
   }, []);
 
+  useEffect(() => {
+    const project = activeSlug ? getProject(activeSlug) : null;
+    if (!project) return undefined;
+    const previousTitle = document.title;
+    document.title = `${project.title} — Uzair Ahmad Mirza`;
+    return () => { document.title = previousTitle; };
+  }, [activeSlug]);
+
   const openProject = useCallback((slug) => {
     if (!getProject(slug)) return;
     const previous = window.history.state;
