@@ -65,7 +65,7 @@ export default function Hero() {
   const [modelLoaded, setModelLoaded] = useState(false);
   const [shouldLoadModel, setShouldLoadModel] = useState(false);
   const typedRole = useTypingRole();
-  const fallbackImg = base + "poster.webp";
+  const fallbackImg = base + "poster2.webp";
   const handleModelLoaded = useCallback(() => setModelLoaded(true), []);
 
   useEffect(() => {

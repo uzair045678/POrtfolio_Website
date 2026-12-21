@@ -437,7 +437,7 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .openToWorkDot { width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; background: #050505; box-shadow: 0 0 0 4px rgba(5,5,5,.12); }
 .heroCanvasWrap { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 32%, rgba(0,255,240,.30), rgba(0,255,240,.06) 58%, transparent 76%); }
 .heroCanvasWrap canvas { display: block; width: 100% !important; height: 100% !important; }
-.heroFallbackImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s; z-index: 1; }
+.heroFallbackImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: opacity 0.6s; z-index: 1; }
 .heroFallbackImg.loaded { opacity: 0; pointer-events: none; }
 .heroCanvasInner { width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 .heroCanvasInner.loaded { opacity: 1; }
