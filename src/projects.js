@@ -5,9 +5,9 @@ const base = import.meta.env.BASE_URL || "/";
  * case-study modal. This is the only file you need to edit to change a
  * project's content — every card and modal reads from here.
  *
- * Required: slug, title, desc, teaser, tags, image
- *   desc   = short summary, shown as the modal intro when `details` is absent
- *   teaser = problem hook shown on the card (clamped to 2 lines)
+ * Required: slug, title, category, desc, tags, image
+ *   category = short label shown on the card badge and modal header
+ *   desc     = short description shown on the card (3-line clamp) and modal intro
  *
  * Optional (each section is hidden when the field is absent):
  *   imageFull     = uncropped poster for the modal hero; cards keep `image`
@@ -15,21 +15,17 @@ const base = import.meta.env.BASE_URL || "/";
  *   details       = long description for the modal; falls back to `desc`
  *   meta          = [{ label, value }] spec grid (Role, Company, Platform, Stack)
  *   metaTail      = [{ label, value }] same spec grid, rendered after `sections`
- *   problem       = the problem / use case
- *   features      = array of feature strings, rendered as a list
+ *   problem       = the problem / objective (projects whose meta Type is
+ *                   "Experiment" render this section as "Objective")
  *   sections      = rich case-study blocks for full write-ups. Each entry:
- *                     { title, text?, itemsTitle?, items?, flow? }
+ *                     { title, text?, itemsTitle?, items?, flow?, flows? }
  *                   - text       = paragraph
  *                   - itemsTitle = small label above the bullet list
  *                   - items      = bullet list
  *                   - flow       = ordered chain rendered as arrow chips
- *   contribution  = what you specifically built
- *   challenges    = what was hard
- *   results       = measurable outcome
+ *                   - flows      = [{ label?, steps }] several chains in one block
  *   media         = extra images/videos, shown in the modal ONLY
  *   links         = [{ label, url }] external links
- *   contentFirst  = true moves the hero video and the tag chips to the END of
- *                   the modal, so the written case study reads first
  *
  * Media paths must use `base + "..."` so the GitHub Pages sub-path resolves.
  */
@@ -37,12 +33,11 @@ const projects = [
   {
     slug: "homecare-safety-vr",
     title: "VR Home Caretaker Simulator",
-    desc: "Training home-care professionals with VR and conversational AI.",
-    teaser: "Care workers must spot hazards and handle hard talks — a classroom can't.",
+    category: "VR Training & Conversational AI",
+    desc: "An immersive VR training application combining household hazard identification, interactive assessments and conversational AI to simulate home-care scenarios.",
     image: base + "images/homecare-vr.webp",
     video: base + "videos/HomeCare_Safety_VR_3.mp4",
     tags: ["Unity", "VR", "AI"],
-    contentFirst: true,
     meta: [
       { label: "Company", value: "Codistan Ventures" },
       { label: "Platform", value: "Meta Quest" },
@@ -52,538 +47,671 @@ const projects = [
     metaTail: [
       { label: "Role", value: "VR / Gameplay Programmer (C#, Unity)" },
     ],
-    problem: "Home-care professionals need to learn two things before they work with elderly people: how to spot household dangers, and how to communicate with patience and empathy. Classroom training and scripted videos don't let them practice either in a realistic, low-risk setting.",
+    problem: "Home-care professionals need practical experience identifying household hazards and communicating effectively with elderly individuals. Conventional training provides limited opportunities to practice these situations interactively.",
     sections: [
       {
-        title: "The Solution",
-        text: "A two-module VR training app on Meta Quest. Trainees practice in a simulated home with an AI-driven elderly character, and get feedback that responds to what they actually do and say.",
-      },
-      {
-        title: "Module 1: Safety Training",
-        text: "The trainee walks through a home and must find and remove objects that could harm an elderly person.",
-        itemsTitle: "What I built (C#)",
-        items: [
-          "VR interaction and object validation",
-          "Hazard detection and task tracking",
-          "Training state and progression management",
-          "Scoring and performance evaluation",
-          "Event-driven feedback tied to user actions",
-          "The bridge between Unity systems and AI NPC behavior",
-        ],
-      },
-      {
-        title: "Key challenge: making AI part of the training loop",
-        text: "A Convai-powered NPC acts as the instructor. When a trainee removes a hazard, the C# logic validates the action, updates the score, and triggers feedback from the NPC. Instead of a generic \"Correct\", the NPC explains why that hazard mattered and how removing it prevents harm.",
-        flow: ["VR Interaction", "C# Validation", "Score Update", "Convai NPC Feedback"],
-      },
-      {
-        title: "Module 2: AI Conversational Training",
-        text: "Trainees practice talking with an elderly NPC using free speech, with no dialogue menus. The NPC responds dynamically and reacts to tone. Speak harshly and it responds negatively, which teaches that how you say something matters as much as what you say.",
-      },
-      {
-        title: "Architecture",
-        flow: ["Unity VR", "C#", "Training & Scoring", "Convai", "AI NPC Behavior"],
-        text: "Convai served two different workflows: system-triggered feedback in Safety Training, and open-ended, tone-aware dialogue in Conversational Training.",
+        title: "Solution",
+        text: "A Meta Quest VR training application featuring two modules: household safety training and AI-powered conversational training. Trainees interact with a simulated home environment and receive contextual feedback from AI-driven characters.",
       },
       {
         title: "Outcome",
-        text: "A shipped, working training tool on Meta Quest that combines VR interaction, application logic, and conversational AI for a real client use case.",
+        text: "Delivered a functional VR training application combining immersive interaction, performance evaluation and conversational AI for a real-world client use case.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Developed VR interaction and object validation systems.",
+          "Implemented hazard detection and task progression.",
+          "Developed scoring and performance evaluation logic.",
+          "Integrated Convai-powered NPCs.",
+          "Connected training events with contextual AI feedback.",
+          "Implemented free-form conversational interactions.",
+        ],
+      },
+      {
+        title: "Technical Architecture",
+        flows: [
+          {
+            label: "Training path",
+            steps: ["Meta Quest VR", "Unity Interaction System", "C# Training Logic", "Scoring and Validation", "Convai AI Feedback", "Virtual Character"],
+          },
+          {
+            label: "Conversation path",
+            steps: ["Meta Quest Speech Interaction", "Convai", "Virtual Character"],
+          },
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, Convai, XR Interaction, Meta Quest.",
       },
     ],
   },
   {
     slug: "multiplayer-helicopter-simulator",
     title: "Multiplayer Helicopter Simulator (UE5)",
-    desc: "Server-authoritative multiplayer VR helicopter sim with pilot-to-co-pilot control handover.",
-    teaser: "Two crew share one VR helicopter, but only one can fly it at a time.",
+    category: "Multiplayer VR Simulation",
+    desc: "A networked Unreal Engine 5 VR helicopter simulator featuring synchronized interactions, seat management and server-authoritative pilot control handover.",
     image: base + "images/helicopter.webp",
     video: base + "videos/Helicopter_Simulator_3.mp4",
     tags: ["Unreal Engine", "VR", "Multiplayer"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unreal Engine 5" },
       { label: "Stack", value: "C++, Blueprints" },
       { label: "Networking", value: "Server-authoritative multiplayer" },
       { label: "Type", value: "Multiplayer VR sim" },
     ],
-    problem: "A VR helicopter has two crew in the same aircraft, but only one headset can drive the flight controls at a time. Control has to hand over between pilot and co-pilot without the aircraft desyncing or the server losing track of who owns it.",
+    problem: "Multiplayer vehicle simulations require synchronized aircraft state, player positions and control ownership. Without centralized authority, multiple players attempting to control the same aircraft can cause conflicting inputs and inconsistent simulation states.",
     sections: [
       {
-        title: "The Solution",
-        text: "A UE5 multiplayer VR helicopter simulator with realistic flight physics. Seat assignment, detachment, and control ownership are handled explicitly instead of being assumed, so both headsets agree on the state of the aircraft.",
+        title: "Solution",
+        text: "A server-authoritative VR helicopter system that manages player seats, aircraft control permissions and ownership transfer between pilot and co-pilot.",
       },
       {
-        title: "My contribution",
-        itemsTitle: "What I built (C++ / Blueprints)",
+        title: "Outcome",
+        text: "Implemented a multiplayer helicopter simulation with synchronized crew interactions and coordinated transfer of flight control.",
+      },
+      {
+        title: "My Contributions",
         items: [
-          "Player seat assignment and detachment",
-          "Ownership transfer from pilot to co-pilot",
-          "Server-authoritative flight controls",
+          "Player seat assignment and detachment.",
+          "Pilot and co-pilot control switching.",
+          "Server-authoritative flight control management.",
+          "Multiplayer state synchronization.",
+          "Ownership and control handover logic.",
         ],
       },
       {
-        title: "Control flow",
-        flow: ["Seat Assignment", "Pilot Controls", "Ownership Transfer", "Co-Pilot Controls"],
-        text: "The server decides who sits where and who owns the controls, which is what keeps a two-player crew in the same aircraft coherent.",
+        title: "Technical Architecture",
+        flow: ["Pilot and Co-Pilot Clients", "Authoritative Server", "Seat and Ownership Manager", "Helicopter Control System", "Replicated Aircraft State", "Both Clients"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unreal Engine 5, C++, Blueprints, Multiplayer Replication, VR.",
       },
     ],
   },
   {
     slug: "immersive-mecanno-vr",
     title: "Immersive Meccano VR (FYP)",
-    desc: "Mobile + VR app for assembling and disassembling LEGO/Meccano models with snapping mechanics.",
-    teaser: "A model kit needs physical parts and a manual; every rebuild starts over.",
+    category: "Educational VR & Interactive Assembly",
+    desc: "An interactive educational application for assembling and disassembling virtual mechanical models through mobile and VR experiences.",
     image: base + "images/mecano-vr.webp",
     video: base + "videos/Immersive_Mecanno_VR_2.mp4",
     tags: ["Unity", "VR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, XR Interaction" },
       { label: "Type", value: "Final Year Project" },
     ],
-    problem: "Building a model kit means having the pieces, a flat surface and a manual on hand — and every rebuild starts from scratch. This project moves the same activity into VR, so a Meccano model can be assembled, taken apart and rebuilt without any physical parts.",
+    problem: "Physical construction kits require individual components, assembly instructions and a dedicated workspace. A virtual environment provides an alternative way to explore and repeatedly assemble mechanical models.",
     sections: [
       {
-        title: "The Solution",
-        text: "A mobile and VR app for assembling and disassembling LEGO/Meccano models. Parts snap into place as they get close, so building feels physical without a physical kit.",
-      },
-      {
-        title: "What I built",
-        itemsTitle: "System components",
-        items: [
-          "Assembly and disassembly of Meccano models",
-          "Snapping mechanics for part placement",
-          "Dual mobile and VR builds",
-        ],
-      },
-      {
-        title: "Interaction flow",
-        flow: ["Select Model", "Pick Part", "Snap", "Assemble", "Disassemble"],
-        text: "Snapping is what sells the illusion — a part that locks into place on approach reads as physical, and lets the same model be rebuilt as many times as the user wants.",
+        title: "Solution",
+        text: "An immersive assembly application that enables users to manipulate virtual components and construct mechanical models using proximity-based snapping interactions.",
       },
       {
         title: "Outcome",
-        text: "Delivered as a final-year project, covering both mobile and VR builds of the same experience.",
+        text: "Delivered a final-year university project supporting interactive model assembly and disassembly across mobile and VR platforms.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Interactive component manipulation.",
+          "Proximity-based snapping mechanics.",
+          "Assembly and disassembly systems.",
+          "Mobile and VR interaction implementation.",
+          "Mechanical model interaction workflows.",
+        ],
+      },
+      {
+        title: "Interaction Flow",
+        flow: ["Model Selection", "Component Interaction", "Snap Detection", "Model Assembly / Disassembly"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, XR Interaction, Mobile, VR.",
       },
     ],
   },
   {
     slug: "virtual-hajj-tour",
     title: "Virtual Hajj VR Tour",
-    desc: "Multilingual Unreal Engine VR experience.",
-    teaser: "A Hajj tour must work across languages and for visitors who can't travel.",
+    category: "Immersive VR Experience",
+    desc: "A multilingual Unreal Engine VR walkthrough exploring Hajj environments through immersive virtual navigation.",
     image: base + "images/virtual-hajj-tour.webp",
     imageFull: base + "images/full/virtual-hajj-tour.webp",
     tags: ["Unreal Engine", "VR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unreal Engine" },
       { label: "Platform", value: "VR" },
       { label: "Type", value: "Experience" },
     ],
-    problem: "A tour of the Hajj has to work for visitors who speak different languages and may never make the journey in person. The experience has to carry its content across languages while still holding up as a VR tour.",
+    problem: "People interested in learning about Hajj may face geographical, physical or language barriers when accessing the relevant environments and educational information.",
     sections: [
       {
-        title: "The Solution",
-        text: "A multilingual VR experience built in Unreal Engine that walks users through the Hajj.",
+        title: "Solution",
+        text: "A virtual reality walkthrough providing an immersive representation of Hajj environments, with language selection and virtual navigation.",
       },
       {
-        title: "How it works",
-        flow: ["Select Language", "Enter Tour", "Navigate", "Observe"],
-        text: "Language selection comes first, so the same tour reads natively for each audience instead of falling back on subtitles.",
+        title: "Outcome",
+        text: "Developed as an immersive virtual experience supporting exploration of pilgrimage environments in multiple languages.",
+      },
+      {
+        title: "Technical Features",
+        items: [
+          "Immersive 3D environments.",
+          "VR navigation.",
+          "Multilingual experience.",
+          "Language selection.",
+        ],
+      },
+      {
+        title: "Experience Flow",
+        flow: ["Language Selection", "Enter VR Environment", "Explore Locations", "Guided Experience"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unreal Engine, VR.",
       },
     ],
   },
   {
     slug: "endless-runner-ue5",
     title: "Endless Runner Game (Unreal Engine 5)",
-    desc: "UE5 endless runner with dynamic obstacle generation and power-ups.",
-    teaser: "A hand-built runner level is fun once, then stale by the fifth run.",
+    category: "Game Development",
+    desc: "An Unreal Engine 5 endless-runner game featuring dynamic obstacle generation, power-up mechanics and continuous gameplay progression.",
     image: base + "images/runner-game.webp",
     video: base + "videos/EndlessRunnerGame_2.mp4",
     tags: ["Unreal Engine", "Games"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unreal Engine 5" },
       { label: "Stack", value: "C++, Blueprints" },
       { label: "Type", value: "Game demo" },
     ],
-    problem: "A hand-built runner level is fun once and stale on the fifth run. To keep replay value without shipping endless new levels, the obstacles themselves have to be generated as the player moves.",
+    problem: "Manually designed runner levels offer limited variation and require additional level-development effort to expand gameplay.",
     sections: [
       {
-        title: "The Solution",
-        text: "A UE5 endless runner that generates obstacles dynamically and hands the player power-ups along the way, so no two runs are the same.",
-      },
-      {
-        title: "What I built",
-        itemsTitle: "Game systems",
-        items: [
-          "Dynamic obstacle generation",
-          "Power-up system",
-          "Endless run progression",
-        ],
-      },
-      {
-        title: "Run flow",
-        flow: ["Start Run", "Generate Obstacles", "Dodge", "Power-up", "Repeat"],
-        text: "Obstacles spawn ahead of the player rather than being placed by hand, which is what makes the level endless.",
+        title: "Solution",
+        text: "An endless-runner prototype that dynamically generates obstacles as gameplay progresses, combined with player-controlled interactions and power-up systems.",
       },
       {
         title: "Outcome",
-        text: "A playable demo — recorded gameplay is shown in the media below.",
+        text: "Delivered a playable Unreal Engine 5 game prototype demonstrating dynamic gameplay generation and continuous progression.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Dynamic obstacle generation.",
+          "Power-up implementation.",
+          "Endless gameplay progression.",
+          "Gameplay interaction systems.",
+        ],
+      },
+      {
+        title: "Gameplay Flow",
+        flow: ["Start Run", "Dynamic Obstacle Generation", "Player Interaction / Power-ups", "Continue Run"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unreal Engine 5, C++, Blueprints.",
       },
     ],
   },
   {
     slug: "ar-media-platform",
     title: "AR Media Platform",
-    desc: "Upload AR image targets at runtime and choose what plays on them — cloud recognition with OpenCV validation.",
-    teaser: "AR image targets are fixed at build time — adding one means a new build.",
+    category: "Dynamic AR Content Platform",
+    desc: "A dynamic AR content platform enabling users to upload image targets, associate digital media and render augmented content without rebuilding the application.",
     image: base + "images/ar-media-platform.webp",
     imageFull: base + "images/full/ar-media-platform.webp",
     tags: ["Unity", "AR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, OpenCV, cloud recognition" },
       { label: "Type", value: "AR platform" },
     ],
-    problem: "Image targets in an AR app are usually fixed when the build is compiled, so adding one means shipping an update. This platform moves target creation to runtime: users upload a target while the app is running and decide what it renders.",
+    problem: "Traditional image-target AR applications often rely on predefined image databases. Adding new targets and associated content can require changes to the application or its target database.",
     sections: [
       {
-        title: "The Solution",
-        text: "A dynamic image target recognition platform with cloud-backed recognition. An uploaded target is validated locally, then recognised in the camera feed and bound to the content the user chose.",
+        title: "Solution",
+        text: "A runtime AR content platform that allows image targets to be uploaded, validated, recognized and associated with user-selected video content.",
       },
       {
-        title: "How a target gets added",
-        flow: ["Runtime Upload", "OpenCV Validation", "Cloud Recognition", "Content Rendered"],
-        text: "The user picks what the target renders once it is recognised — content rendering currently supports video.",
+        title: "Outcome",
+        text: "Implemented a dynamic AR recognition and content-rendering workflow that enables new target-based experiences without rebuilding the application for each target.",
+      },
+      {
+        title: "Technical Contributions",
+        items: [
+          "Runtime image target registration.",
+          "OpenCV-based image validation.",
+          "Cloud-backed target recognition.",
+          "Dynamic media association.",
+          "AR video rendering.",
+        ],
+      },
+      {
+        title: "Technical Architecture",
+        flows: [
+          {
+            label: "Target upload",
+            steps: ["Image Target Upload", "OpenCV Validation", "Cloud Recognition / Target Registration"],
+          },
+          {
+            label: "Recognition",
+            steps: ["Mobile Camera", "Target Recognition", "AR Video Rendering"],
+          },
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, OpenCV, Cloud Recognition, AR.",
       },
     ],
   },
   {
     slug: "ar-measurement-app",
     title: "AR Measurement App",
-    desc: "AR app that uses plane detection and spatial mapping to measure real-world objects and distances with high accuracy.",
-    teaser: "A tape needs you to reach the object; guessing the distance is unreliable.",
+    category: "Spatial AR Utility",
+    desc: "A mobile augmented reality application enabling point-to-point measurement using real-world surface detection and spatial tracking.",
     image: base + "images/ar-measurement-app.webp",
     imageFull: base + "images/full/ar-measurement-app.webp",
     tags: ["Unity", "AR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, plane detection, spatial mapping" },
       { label: "Type", value: "Experiment" },
     ],
-    problem: "Measuring something with a tape means reaching it physically, and eyeballing a distance is unreliable. The camera can do the measuring instead — if it first understands where surfaces are.",
+    problem: "Conventional measuring tools require physical access to measurement points. Mobile AR provides an alternative approach for estimating dimensions and distances using spatially tracked reference points.",
     sections: [
       {
-        title: "The Solution",
-        text: "An AR app that uses plane detection and spatial mapping to measure real-world objects and distances.",
+        title: "Solution",
+        text: "An AR measurement application that detects real-world surfaces, enables users to select measurement points and calculates distances within the augmented environment.",
       },
       {
-        title: "What I built",
-        itemsTitle: "Capabilities",
+        title: "Outcome",
+        text: "Developed a functional AR measurement prototype demonstrating surface detection and point-to-point distance estimation.",
+      },
+      {
+        title: "My Contributions",
         items: [
-          "Plane detection for surfaces",
-          "Spatial mapping of real-world geometry",
-          "Point-to-point distance measurement",
+          "Real-world plane detection.",
+          "Spatial tracking.",
+          "Interactive point placement.",
+          "Distance calculation.",
         ],
       },
       {
-        title: "Measurement flow",
-        flow: ["Detect Plane", "Place Points", "Measure Distance"],
-        text: "The app has to recognise a surface before it can measure against it — plane detection is what anchors the measurement to the real room.",
+        title: "Interaction Flow",
+        flow: ["Camera Tracking", "Plane Detection", "Point Selection", "Distance Calculation", "AR Measurement"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, AR, Spatial Tracking.",
       },
     ],
   },
   {
     slug: "ar-portfolio-contact-card",
     title: "AR Portfolio Contact Card",
-    desc: "Scannable AR contact card overlaying 3D portfolio content for interactive networking.",
-    teaser: "A printed card gets thrown away; it shows a name, not the work.",
+    category: "Interactive AR Marketing",
+    desc: "An augmented reality contact card that transforms printed material into an interactive digital portfolio through image recognition and 3D content overlays.",
     image: base + "images/ar-contact-card.webp",
     imageFull: base + "images/full/ar-contact-card.webp",
     tags: ["Unity", "AR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, AR image recognition" },
       { label: "Type", value: "Experiment" },
     ],
-    problem: "A printed business card gets pocketed, forgotten or thrown away — it carries a name and a number, not a portfolio. Networking would work better if the card itself showed what you do.",
+    problem: "Traditional printed business cards provide limited information and cannot directly demonstrate interactive digital work.",
     sections: [
       {
-        title: "The Solution",
-        text: "A scannable AR contact card that overlays 3D portfolio content when you point a camera at it — the card becomes an interactive portfolio rather than a piece of paper.",
+        title: "Solution",
+        text: "An image-target AR experience that recognizes a printed contact card and overlays digital portfolio content in the camera view.",
       },
       {
-        title: "What I built",
-        itemsTitle: "Components",
+        title: "Outcome",
+        text: "Developed an interactive portfolio presentation prototype that connects physical promotional material with augmented digital content.",
+      },
+      {
+        title: "My Contributions",
         items: [
-          "AR image target for the printed card",
-          "3D portfolio content overlay",
-          "Scan-to-content interaction",
+          "Image target recognition.",
+          "3D content integration.",
+          "Target-based content activation.",
+          "Scan-to-content interaction.",
         ],
       },
       {
-        title: "Interaction flow",
-        flow: ["Scan Card", "Recognise Target", "Show 3D Portfolio"],
-        text: "Recognition is instant from the printed card alone — no app install is needed beyond the AR client being used.",
+        title: "Interaction Flow",
+        flow: ["Printed Contact Card", "Camera Scan", "Target Recognition", "3D Portfolio Overlay"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, AR Image Tracking.",
       },
     ],
   },
   {
     slug: "ar-weather-app",
     title: "AR Weather App",
-    desc: "Fetches weather via API and displays it in an interactive AR interface with 3D weather models.",
-    teaser: "Forecasts are numbers on a flat screen; weather reads better at room scale.",
+    category: "AR & API Integration",
+    desc: "An interactive augmented reality weather application integrating live weather API data with 3D environmental visualizations.",
     image: base + "images/ar-weather.webp",
     imageFull: base + "images/full/ar-weather.webp",
     tags: ["Unity", "AR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, weather API, AR" },
       { label: "Type", value: "Experiment" },
     ],
-    problem: "A forecast app shows numbers and icons on a flat screen. Weather is easier to read when it appears in front of you at the scale of the room you're standing in.",
+    problem: "Conventional weather applications primarily present information through text, numerical values and static icons. This project explores an alternative spatial interface for presenting weather information.",
     sections: [
       {
-        title: "The Solution",
-        text: "An AR weather app that fetches live data through an API and displays it in an interactive AR interface with 3D weather models.",
+        title: "Solution",
+        text: "A mobile AR application that retrieves weather information through an external API and displays the corresponding weather conditions using interactive 3D content.",
       },
       {
-        title: "What I built",
-        itemsTitle: "Components",
+        title: "Outcome",
+        text: "Implemented a working prototype connecting external weather data with augmented reality visualizations.",
+      },
+      {
+        title: "My Contributions",
         items: [
-          "Weather API integration",
-          "Interactive AR interface",
-          "3D weather models",
+          "Weather API integration.",
+          "API response processing.",
+          "AR interface development.",
+          "3D weather visualization.",
         ],
       },
       {
-        title: "Data flow",
-        flow: ["Fetch API", "Parse Data", "Render in AR"],
-        text: "The 3D models are driven by live API data, so the scene in front of the user reflects the current forecast rather than static art.",
+        title: "Technical Architecture",
+        flow: ["Weather API", "Unity Application", "Data Processing", "3D Weather Visualization", "AR Display"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, REST API, AR.",
       },
     ],
   },
   {
     slug: "webar-object-placement",
     title: "Web AR Object Placement",
-    desc: "WebAR-based system for interactive 3D model placement using plane detection with WebXR.",
-    teaser: "Installing an app to place a 3D model is a wall most people never climb.",
+    category: "Browser-Based AR",
+    desc: "A browser-accessible AR experience enabling users to position virtual 3D objects within real-world environments using WebXR.",
     image: base + "images/webar-object-placement.webp",
     imageFull: base + "images/full/webar-object-placement.webp",
     tags: ["AR"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "WebAR" },
       { label: "Stack", value: "WebXR, plane detection" },
       { label: "Type", value: "Experiment" },
     ],
-    problem: "Installing an app just to place a 3D model in your room is a wall most people never climb. The same interaction works in a browser, behind a link, with nothing to download.",
+    problem: "Native AR applications generally require installation before users can interact with the experience, introducing an additional barrier for product visualization and digital demonstrations.",
     sections: [
       {
-        title: "The Solution",
-        text: "A WebAR-based system for interactive 3D model placement using plane detection with WebXR — the whole experience runs in the browser.",
-      },
-      {
-        title: "What I built",
-        itemsTitle: "Capabilities",
-        items: [
-          "WebXR integration",
-          "Plane detection in the browser",
-          "Interactive 3D model placement",
-        ],
-      },
-      {
-        title: "Placement flow",
-        flow: ["Open URL", "Detect Plane", "Place Model"],
-        text: "Plane detection does the heavy lifting here too, but inside a browser session — which is what removes the install step entirely.",
+        title: "Solution",
+        text: "A browser-based augmented reality prototype that uses WebXR and real-world surface detection to place interactive 3D objects within the user's environment.",
       },
       {
         title: "Outcome",
-        text: "No install required — the experience opens from a link on any WebXR-capable device.",
+        text: "Demonstrated browser-accessible AR object placement without native application installation on compatible devices and browsers.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "WebXR integration.",
+          "Real-world plane detection.",
+          "Interactive object placement.",
+          "Browser-based AR interaction workflow.",
+        ],
+      },
+      {
+        title: "Technical Architecture",
+        flow: ["Web Browser", "WebXR Session", "Plane Detection", "3D Model Placement", "AR Visualization"],
+      },
+      {
+        title: "Technology Stack",
+        text: "WebXR, WebAR, Spatial Tracking, Interactive 3D.",
       },
     ],
   },
   {
     slug: "robosync-robot-telemetry",
     title: "RoboSync — Robot Control & Telemetry",
-    desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
-    teaser: "Robots and the app driving them must share commands and telemetry live.",
+    category: "Robotics & Connected Systems",
+    desc: "A Unity desktop application connecting physical Arduino robots with real-time control commands, synchronized telemetry and local multiplayer.",
     image: base + "images/robot-simulation.webp",
     imageFull: base + "images/full/robot-simulation.webp",
     tags: ["Unity", "Multiplayer", "Simulation"],
-    contentFirst: true,
     meta: [
       { label: "Engine", value: "Unity" },
       { label: "Stack", value: "C#, Mirror, Firebase Realtime Database" },
       { label: "Hardware", value: "Arduino robots" },
       { label: "Type", value: "Robot control app" },
     ],
-    problem: "Physical robots and the desktop application that drives them are separate systems. Control commands and live battle telemetry have to cross between hardware and software in real time, and local multiplayer needs both sides in sync.",
+    problem: "Physical robotic systems and their desktop control applications require reliable communication to exchange control commands and operational telemetry. Multiplayer interactions introduce additional synchronization requirements.",
     sections: [
       {
-        title: "The Solution",
-        text: "A Unity-based PC application that controls Arduino robots and keeps live battle telemetry synchronised through Firebase Realtime Database, with local multiplayer over Mirror Networking.",
+        title: "Solution",
+        text: "A Unity-based desktop control application integrating Arduino robots through Firebase Realtime Database, alongside Mirror Networking for local multiplayer interactions.",
       },
       {
-        title: "What I built",
-        itemsTitle: "System components",
+        title: "Outcome",
+        text: "Implemented an integrated software-hardware system supporting robot control, live telemetry exchange and multiplayer functionality within a unified application.",
+      },
+      {
+        title: "My Contributions",
         items: [
-          "Unity-based PC application for robot control",
-          "Live battle telemetry synchronisation",
-          "Local multiplayer through Mirror Networking",
-          "Firebase Realtime Database link between the physical robots and the application",
+          "Unity desktop control application.",
+          "Arduino communication integration.",
+          "Bidirectional Firebase data exchange.",
+          "Live telemetry synchronization.",
+          "Mirror multiplayer integration.",
         ],
       },
       {
-        title: "Data flow",
-        flow: ["Unity PC App", "Firebase Realtime DB", "Arduino Robot", "Live Telemetry"],
-        text: "Firebase carries messages in both directions, so the application and the physical robots stay on the same state.",
+        title: "Technical Architecture",
+        text: "Commands travel from Unity toward the robot; telemetry returns in the opposite direction. Mirror Networking handles local multiplayer in the Unity application.",
+        flows: [
+          {
+            label: "Commands",
+            steps: ["Unity Desktop Application", "Firebase Realtime Database", "Arduino Robot"],
+          },
+          {
+            label: "Telemetry",
+            steps: ["Arduino Robot", "Firebase Realtime Database", "Unity Desktop Application"],
+          },
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, Arduino, Firebase Realtime Database, Mirror Networking.",
       },
     ],
   },
   {
     slug: "color-connect-line-puzzle",
     title: "Color Connect – Line Puzzle",
-    desc: "Android puzzle game, 10k+ downloads, with load times cut by 20% through Unity Ads and Firebase Analytics.",
-    teaser: "A live game with 10k+ downloads had to start faster and fund itself.",
+    category: "Commercial Mobile Game",
+    desc: "A commercially released Unity puzzle game with over 10,000 downloads, featuring performance optimization, advertising and analytics integration.",
     image: base + "images/color-connect.webp",
     imageFull: base + "images/full/color-connect.webp",
     tags: ["Unity", "Mobile", "Games"],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.XRDigital.DotConnect" },
     ],
-    contentFirst: true,
     meta: [
       { label: "Platform", value: "Android" },
       { label: "Engine", value: "Unity" },
       { label: "Store", value: "Google Play" },
       { label: "Type", value: "Live mobile game" },
     ],
-    problem: "A live Android puzzle game with 10k+ downloads. Once it shipped, the priorities moved to startup time and monetisation — the game needed to start fast and fund itself through ads and analytics.",
+    problem: "A published mobile game requires ongoing performance improvements, sustainable monetization and visibility into player behavior after release.",
     sections: [
       {
-        title: "The Solution",
-        text: "Optimised startup performance and integrated monetisation and analytics so the game could keep running on Google Play.",
-      },
-      {
-        title: "What I changed",
-        itemsTitle: "Focus areas",
-        items: ["Load-time optimisation", "Unity Ads integration", "Firebase Analytics"],
+        title: "Solution",
+        text: "Optimized application loading performance and integrated advertising and analytics systems to support the ongoing operation of the game.",
       },
       {
         title: "Outcome",
-        text: "10k+ downloads on Google Play, with load times optimized by 20% using Unity Ads and Firebase Analytics.",
+        items: [
+          "10,000+ Google Play downloads.",
+          "20% reduction in loading time.",
+        ],
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Application performance optimization.",
+          "Unity Ads integration.",
+          "Firebase Analytics implementation.",
+          "Post-release application improvements.",
+        ],
+      },
+      {
+        title: "System Architecture",
+        flows: [
+          {
+            label: "Gameplay",
+            steps: ["Unity Mobile Game", "Gameplay Systems / Player Interactions"],
+          },
+          {
+            label: "Monetization",
+            steps: ["Unity Mobile Game", "Unity Ads"],
+          },
+          {
+            label: "Analytics",
+            steps: ["Player Interactions", "Firebase Analytics"],
+          },
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, Unity Ads, Firebase Analytics, Android.",
       },
     ],
   },
   {
     slug: "ricochet-monster",
     title: "Ricochet Monster Mobile Game",
-    desc: "Live mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
-    teaser: "After launch, a live game needs ads and analytics kept healthy.",
+    category: "Mobile Game Live Operations",
+    desc: "Post-release development and maintenance of a commercial Unity mobile game, focusing on advertising, analytics and ongoing platform support.",
     image: base + "images/ricochet-monster.webp",
     imageFull: base + "images/full/ricochet-monster.webp",
+    tags: ["Unity", "Mobile", "Games"],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.Monster2" },
     ],
-    tags: ["Unity", "Mobile", "Games"],
-    contentFirst: true,
     meta: [
       { label: "Platform", value: "Android / iOS" },
       { label: "Engine", value: "Unity" },
       { label: "Type", value: "Live app" },
     ],
-    problem: "Shipping a game is not the end of the work. Once Ricochet Monster was live, it needed monetisation kept healthy and player behaviour actually measured — otherwise updates are guesses.",
+    problem: "Commercial mobile games require continuous maintenance after launch, particularly for advertising integrations, player analytics and platform compatibility.",
     sections: [
       {
-        title: "The Solution",
-        text: "Post-release maintenance on a shipped mobile game: ad integration, analytics, and ongoing store upkeep across Android and iOS.",
-      },
-      {
-        title: "What I maintained",
-        itemsTitle: "Live-ops stack",
-        items: [
-          "Unity Ads and AdMob integration",
-          "Firebase Analytics tracking",
-          "Ongoing Android and iOS maintenance",
-        ],
+        title: "Solution",
+        text: "Maintained and supported the existing Unity game through monetization integrations, analytics tracking and ongoing mobile application updates.",
       },
       {
         title: "Outcome",
-        text: "Live on Google Play — ad revenue and analytics wired into a shipped title.",
+        text: "Contributed to the continued operation of a commercially released mobile game with integrated advertising and analytics systems.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Unity Ads integration and maintenance.",
+          "AdMob integration and maintenance.",
+          "Firebase Analytics tracking.",
+          "Android and iOS application maintenance.",
+        ],
+      },
+      {
+        title: "System Architecture",
+        flows: [
+          {
+            label: "Monetization",
+            steps: ["Unity Mobile Game", "Unity Ads / AdMob"],
+          },
+          {
+            label: "Analytics",
+            steps: ["Unity Mobile Game", "Firebase Analytics"],
+          },
+          {
+            label: "Platform support",
+            steps: ["Unity Mobile Game", "Android / iOS"],
+          },
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, Unity Ads, AdMob, Firebase Analytics.",
       },
     ],
   },
   {
     slug: "mob-rushers",
     title: "Mob Rushers Mobile Game",
-    desc: "Live runner-style mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
-    teaser: "A live runner lives on retention, so ads and analytics must keep working.",
+    category: "Mobile Game Live Operations",
+    desc: "Post-release development and technical maintenance of a Unity mobile runner game, including monetization and player analytics integrations.",
     image: base + "images/mob-rushers.webp",
     imageFull: base + "images/full/mob-rushers.webp",
+    tags: ["Unity", "Mobile", "Games"],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.RunnerClash" },
     ],
-    tags: ["Unity", "Mobile", "Games"],
-    contentFirst: true,
     meta: [
       { label: "Platform", value: "Android / iOS" },
       { label: "Engine", value: "Unity" },
       { label: "Type", value: "Live app" },
     ],
-    problem: "A live runner lives or dies on retention and revenue. Mob Rushers needed its ads and analytics working properly after release so every update could be judged on real player data.",
+    problem: "Live mobile runner games require reliable advertising and analytics systems to support monetization, monitor player engagement and inform ongoing updates.",
     sections: [
       {
-        title: "The Solution",
-        text: "Post-release maintenance on a shipped mobile game: ad integration, analytics, and ongoing store upkeep across Android and iOS.",
-      },
-      {
-        title: "What I maintained",
-        itemsTitle: "Live-ops stack",
-        items: [
-          "Unity Ads and AdMob integration",
-          "Firebase Analytics tracking",
-          "Ongoing Android and iOS maintenance",
-        ],
+        title: "Solution",
+        text: "Provided post-release technical support through advertising integrations, analytics tracking and mobile platform maintenance.",
       },
       {
         title: "Outcome",
-        text: "Live on Google Play — monetisation and analytics running on a shipped title.",
+        text: "Supported the ongoing operation of a published mobile runner game with integrated monetization and player activity tracking.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Unity Ads and AdMob support.",
+          "Firebase Analytics integration.",
+          "Mobile application maintenance.",
+          "Post-release technical updates.",
+        ],
+      },
+      {
+        title: "System Architecture",
+        flows: [
+          {
+            label: "Analytics",
+            steps: ["Unity Runner Game", "Player Engagement", "Firebase Analytics"],
+          },
+          {
+            label: "Monetization",
+            steps: ["Unity Runner Game", "Advertising Systems", "Monetization"],
+          },
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "Unity, C#, Unity Ads, AdMob, Firebase Analytics.",
       },
     ],
   },
 ];
 
 const featured = [
-  {
-    slug: "homecare-safety-vr",
-    title: "VR Home Caretaker Simulator",
-    desc: "Training home-care professionals with VR and conversational AI.",
-    image: base + "images/homecare-vr.webp",
-    video: base + "videos/HomeCare_Safety_VR_3.mp4",
-    tags: ["Unity", "VR", "AI"],
-  },
-  {
-    slug: "robosync-robot-telemetry",
-    title: "RoboSync — Robot Control & Telemetry",
-    desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
-    image: base + "images/robot-simulation.webp",
-    tags: ["Unity", "Multiplayer", "Simulation"],
-  },
-  {
-    slug: "ar-media-platform",
-    title: "AR Media Platform",
-    desc: "Upload AR image targets at runtime and choose what plays on them — cloud recognition with OpenCV validation.",
-    image: base + "images/ar-media-platform.webp",
-    tags: ["Unity", "AR"],
-  },
+  "homecare-safety-vr",
+  "robosync-robot-telemetry",
+  "ar-media-platform",
 ];
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

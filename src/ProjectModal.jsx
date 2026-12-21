@@ -28,14 +28,6 @@ function MetaGrid({ meta }) {
   );
 }
 
-function TagList({ tags }) {
-  return (
-    <div className="tags" aria-label="Project technologies">
-      {tags.map((tag) => <span key={tag}>{tag}</span>)}
-    </div>
-  );
-}
-
 function HeroMedia({ project }) {
   if (!project.video && !project.image) return null;
   return (
@@ -63,10 +55,21 @@ function Flow({ steps, label }) {
 }
 
 function RichSection({ section }) {
+  const flows = section.flows?.length
+    ? section.flows
+    : section.flow?.length
+      ? [{ steps: section.flow }]
+      : [];
+
   return (
     <Section title={section.title}>
       {section.text ? <p>{section.text}</p> : null}
-      {section.flow?.length ? <Flow steps={section.flow} /> : null}
+      {flows.map((item, index) => (
+        <div className="modalFlowGroup" key={item.label || index}>
+          {item.label ? <h4 className="modalSubTitle">{item.label}</h4> : null}
+          <Flow steps={item.steps} label={item.label ? `${item.label} flow` : `${section.title} flow`} />
+        </div>
+      ))}
       {section.items?.length ? (
         <>
           {section.itemsTitle ? <h4 className="modalSubTitle">{section.itemsTitle}</h4> : null}
@@ -97,13 +100,10 @@ function LinkList({ links }) {
 function ModalBody({ project, onClose, onNavigate }) {
   const reduceMotion = useReducedMotion();
 
-  // `contentFirst` keeps the hero video and tag chips at the end of the modal,
-  // so a project with a long case study leads with its written content.
-  const tail = Boolean(project.contentFirst);
-
   const index = projectList.findIndex((item) => item.slug === project.slug);
   const previous = index > 0 ? projectList[index - 1] : null;
   const next = index >= 0 && index < projectList.length - 1 ? projectList[index + 1] : null;
+  const isExperiment = project.meta?.some((item) => item.label === "Type" && item.value === "Experiment");
 
   return (
     <motion.div
@@ -131,42 +131,24 @@ function ModalBody({ project, onClose, onNavigate }) {
 
         <div className="modalScroll">
           <header className="modalHeader">
+            {project.category ? <span className="projectTypeBadge modalCategory">{project.category}</span> : null}
             <h2 id={`modalTitle-${project.slug}`}>{project.title}</h2>
             <p className="modalDesc">{project.details || project.desc}</p>
-            {!tail && project.tags?.length ? <TagList tags={project.tags} /> : null}
           </header>
 
-          {tail ? null : <HeroMedia project={project} />}
-
-          {project.problem ? (
-            <Section title="Problem"><p>{project.problem}</p></Section>
-          ) : null}
+          <HeroMedia project={project} />
 
           {project.meta?.length ? <MetaGrid meta={project.meta} /> : null}
+
+          {project.problem ? (
+            <Section title={isExperiment ? "Objective" : "Problem"}><p>{project.problem}</p></Section>
+          ) : null}
 
           {project.sections?.length
             ? project.sections.map((section) => <RichSection key={section.title} section={section} />)
             : null}
 
           {project.metaTail?.length ? <MetaGrid meta={project.metaTail} /> : null}
-
-          {project.features?.length ? (
-            <Section title="Features">
-              <ul className="modalList">
-                {project.features.map((feature) => <li key={feature}>{feature}</li>)}
-              </ul>
-            </Section>
-          ) : null}
-
-          {project.contribution ? (
-            <Section title="My Contribution"><p>{project.contribution}</p></Section>
-          ) : null}
-          {project.challenges ? (
-            <Section title="Challenges"><p>{project.challenges}</p></Section>
-          ) : null}
-          {project.results ? (
-            <Section title="Results"><p>{project.results}</p></Section>
-          ) : null}
 
           {project.media?.length ? (
             <Section title="Media">
@@ -194,13 +176,6 @@ function ModalBody({ project, onClose, onNavigate }) {
 
           {project.links?.length ? (
             <Section title="Links"><LinkList links={project.links} /></Section>
-          ) : null}
-
-          {tail ? (
-            <div className="modalTail">
-              <HeroMedia project={project} />
-              {project.tags?.length ? <TagList tags={project.tags} /> : null}
-            </div>
           ) : null}
 
           <nav className="modalNav" aria-label="Project navigation">

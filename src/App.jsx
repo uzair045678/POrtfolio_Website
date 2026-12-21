@@ -18,12 +18,9 @@ import Hero from "./Hero.jsx";
 import LazyVideo from "./LazyVideo.jsx";
 import ProjectModal from "./ProjectModal.jsx";
 import useProjectRoute from "./useProjectRoute.js";
-import { projectList, featuredProjects } from "./projects.js";
+import { projectList, featuredProjects, getProject } from "./projects.js";
 
 const base = import.meta.env.BASE_URL || "/";
-
-const projectType = (project) => project?.meta?.find((item) => item.label === "Type")?.value;
-const projectProblem = (project) => project?.teaser || project?.problem || project?.desc || "";
 
 const skills = [
   { icon: <Gamepad2 />, title: "Engines & Languages", items: ["Unity (2D/3D, AR, VR)", "Unreal Engine (BP, C++)", "C#", "C++", "Python"] },
@@ -216,7 +213,6 @@ function Portfolio({ onOpen }) {
 }
 
 function ProjectCard({ project, onOpen }) {
-  const type = projectType(project);
   return (
     <article className="projectCard">
       <div className="projectMedia">
@@ -226,10 +222,9 @@ function ProjectCard({ project, onOpen }) {
           <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
         )}
       </div>
-      {type ? <span className="projectTypeBadge">{type}</span> : null}
+      {project.category ? <span className="projectTypeBadge">{project.category}</span> : null}
       <h3>{project.title}</h3>
-      <span className="projectProblemLabel">Problem</span>
-      <p className="projectCardDesc">{projectProblem(project)}</p>
+      <p className="projectCardDesc">{project.desc}</p>
       <div className="tags" aria-label="Project technologies">
         {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
       </div>
@@ -253,9 +248,9 @@ function FeaturedProjects({ onOpen }) {
       <p className="label">FEATURED</p>
       <h2 className="sectionTitle">Featured <span>Projects</span></h2>
       <div className="videoGrid">
-        {featuredProjects.map((featured) => {
-          const project = projectList.find((item) => item.slug === featured.slug) ?? featured;
-          const type = projectType(project);
+        {featuredProjects.map((slug) => {
+          const project = getProject(slug);
+          if (!project) return null;
           return (
             <motion.article
               className="videoCard"
@@ -273,10 +268,9 @@ function FeaturedProjects({ onOpen }) {
                   <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
                 )}
               </div>
-              {type ? <span className="projectTypeBadge">{type}</span> : null}
+              {project.category ? <span className="projectTypeBadge">{project.category}</span> : null}
               <h3>{project.title}</h3>
-              <span className="projectProblemLabel">Problem</span>
-              <p className="projectCardDesc">{projectProblem(project)}</p>
+              <p className="projectCardDesc">{project.desc}</p>
               <div className="tags" aria-label="Project technologies">
                 {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
@@ -498,11 +492,10 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .projectCard:hover h3, .videoCard:hover h3 { color: var(--cyan); }
 .projectMedia { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
 .projectMedia:has(> video) { aspect-ratio: auto; }
-.projectTypeBadge { align-self: flex-start; display: inline-flex; align-items: center; margin-top: 20px; padding: 6px 12px; border: 1px solid rgba(0,255,240,.35); border-radius: 999px; background: rgba(0,255,240,.07); color: var(--cyan); font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-.projectProblemLabel { display: block; margin: 0 0 8px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 2.6px; line-height: 1.2; text-transform: uppercase; }
+.projectTypeBadge { align-self: flex-start; display: inline-block; max-width: 100%; margin-top: 20px; padding: 6px 12px; border: 1px solid rgba(0,255,240,.35); border-radius: 14px; background: rgba(0,255,240,.07); color: var(--cyan); font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; line-height: 1.4; text-transform: uppercase; white-space: normal; text-align: left; }
 .projectCard p, .videoCard p { color: var(--muted); line-height: 1.6; }
-/* Card teasers stay at two lines; the full problem lives in the modal. */
-.projectCardDesc { margin: 0; font-size: 15.5px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.2em; }
+/* Card descriptions stay at three lines; the full case study lives in the modal. */
+.projectCardDesc { margin: 0; font-size: 15.5px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 4.8em; }
 .projectCard .tags, .videoCard .tags { margin: 22px 0; }
 .viewProject { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); color: var(--cyan); font-size: 14.5px; font-weight: 700; letter-spacing: .4px; }
 .viewProject svg { width: 17px; height: 17px; transition: transform .3s; }
@@ -523,6 +516,7 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .modalScroll::-webkit-scrollbar-thumb { background: rgba(0,255,240,.32); border-radius: 999px; }
 .modalScroll::-webkit-scrollbar-thumb:hover { background: rgba(0,255,240,.55); }
 .modalHeader h2 { font-size: clamp(30px, 3.8vw, 46px); margin: 0 0 14px; line-height: 1.15; padding-right: 56px; }
+.modalHeader .projectTypeBadge { margin: 0 56px 14px 0; max-width: calc(100% - 56px); }
 .modalDesc { color: var(--muted); line-height: 1.7; font-size: 19px; margin: 0; max-width: 78ch; }
 .modalHero { margin: 30px 0 6px; }
 .modalHero > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 14px; border: 1px solid var(--border); background: #000; }
@@ -540,6 +534,9 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .modalMetaRow dt { margin: 0; color: var(--cyan); font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding-top: 3px; }
 .modalMetaRow dd { margin: 0; color: #e8e8e8; font-size: 17px; line-height: 1.6; }
 .modalFlow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.modalFlowGroup + .modalFlowGroup { margin-top: 26px; }
+.modalFlowGroup > .modalSubTitle { margin: 0 0 12px; }
+.modalFlowGroup > .modalSubTitle + .modalFlow { margin-top: 0; }
 .modalFlowStep { display: inline-flex; align-items: center; gap: 8px; }
 .modalFlowChip { display: inline-flex; align-items: center; padding: 11px 18px; border: 1px solid rgba(0,255,240,.35); border-radius: 9px; background: rgba(0,255,240,.07); color: #e8fbfa; font-size: 15px; font-weight: 600; white-space: nowrap; }
 .modalFlowArrow { color: var(--cyan); flex: none; width: 18px; height: 18px; opacity: .75; }
