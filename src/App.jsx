@@ -298,25 +298,41 @@ function FeaturedProjects({ onOpen }) {
   );
 }
 
+const CONTACT_EMAIL = "uzair12ahmad34@gmail.com";
+
 function Contact() {
   const [status, setStatus] = useState("idle");
+  const [mailtoHref, setMailtoHref] = useState(`mailto:${CONTACT_EMAIL}`);
 
   const submit = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    // Pre-fill an email draft so a failed request never loses what was typed.
+    const contactLines = [data.name, data.email, data.phone].filter(Boolean).join("\n");
+    const body = contactLines ? `${data.message}\n\n${contactLines}` : String(data.message || "");
+    const subject = data.subject || "Portfolio enquiry";
+    setMailtoHref(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
     setStatus("sending");
 
     try {
-      const form = event.currentTarget;
-      const response = await fetch("https://formsubmit.co/ajax/uzair12ahmad34@gmail.com", {
+      // FormSubmit's AJAX endpoint sometimes stalls; 10s cap so the form
+      // fails into the email fallback instead of hanging on "Sending…".
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          ...Object.fromEntries(new FormData(form)),
+          ...data,
           _subject: "New portfolio contact message",
         }),
+        signal: AbortSignal.timeout(10000),
       });
-
-      if (!response.ok) throw new Error("Form submission failed");
+      // FormSubmit can answer 200 with { success: "false" } when it rejects a submission.
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || "Form submission failed");
+      }
       form.reset();
       setStatus("success");
     } catch {
@@ -327,7 +343,7 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <h2 className="sectionTitle">Contact <span>Me</span></h2>
-      <form className="contactForm" action="https://formsubmit.co/uzair12ahmad34@gmail.com" method="POST" onSubmit={submit}>
+      <form className="contactForm" action={`https://formsubmit.co/${CONTACT_EMAIL}`} method="POST" onSubmit={submit}>
         <div className="inputGroup">
           <label className="srOnly" htmlFor="contact-name">Full name</label>
           <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Full Name" required />
@@ -343,7 +359,11 @@ function Contact() {
           <textarea id="contact-message" name="message" placeholder="Your Message" required />
           <button className="btn primary" type="submit" disabled={status === "sending"}><Send size={16} /> {status === "sending" ? "Sending…" : "Send Message"}</button>
           {status === "success" && <p className="formStatus" role="status">Message sent successfully.</p>}
-          {status === "error" && <p className="formStatus error" role="alert">Message could not be sent. Please try again or email me directly.</p>}
+          {status === "error" && (
+            <p className="formStatus error" role="alert">
+              Message could not be sent. Please try again or <a href={mailtoHref}>email me directly</a> ({CONTACT_EMAIL}).
+            </p>
+          )}
         </div>
       </form>
     </section>
@@ -555,8 +575,9 @@ input::placeholder, textarea::placeholder { color: #7b8a8a; }
 input:focus, textarea:focus { border-color: var(--cyan); background: #0d1212; box-shadow: 0 0 0 3px rgba(0,255,240,.12), 0 0 22px rgba(0,255,240,.12); }
 textarea { min-height: 248px; resize: vertical; }
 .messageGroup { display: grid; gap: 26px; justify-items: center; }
-.formStatus { margin: 0; color: var(--cyan); text-align: center; }
+.formStatus { margin: 0; color: var(--cyan); text-align: center; overflow-wrap: anywhere; }
 .formStatus.error { color: #ff7b7b; }
+.formStatus a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 .contactForm button:disabled { cursor: wait; opacity: .7; }
 footer { background: linear-gradient(180deg, rgba(0,255,240,.06), rgba(17,17,17,0) 45%), #111; border-top: 1px solid var(--border); text-align: center; padding: 40px 12%; }
 footer .socials { justify-content: center; margin-top: 0; }
