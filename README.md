@@ -4,7 +4,7 @@ Portfolio of Uzair Ahmad Mirza, an XR & Software Developer building interactive 
 
 The site showcases AR, VR, and XR work including training simulators, multiplayer experiences, mobile games, WebAR, and real-time robot control. It remains an interactive React application while build-time prerendering exposes the full portfolio content to search engines and non-JavaScript clients.
 
-**Live site:** [uzair045678.github.io/POrtfolio_Website](https://uzair045678.github.io/POrtfolio_Website/)
+**Live site:** [uzair045678.github.io/Portfolio_Website](https://uzair045678.github.io/Portfolio_Website/)
 
 ## Requirements
 
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Then open the URL shown in the terminal (usually http://localhost:5173/POrtfolio_Website/).
+Then open the URL shown in the terminal (usually http://localhost:5173/Portfolio_Website/).
 
 ## Build for Production
 
@@ -58,5 +58,5 @@ npm run lint
 
 ## Notes
 
-- The site is deployed under the base path `/POrtfolio_Website/` (set in `vite.config.js`), so it works on GitHub Pages.
+- The site is deployed under the base path `/Portfolio_Website/` (set in `vite.config.js`), so it works on GitHub Pages.
 - The 3D avatar model is large (~2.6 MB) and is loaded lazily after the page finishes loading.
