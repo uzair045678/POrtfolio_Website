@@ -521,7 +521,8 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .modalHeader h2 { font-size: clamp(30px, 3.8vw, 46px); margin: 0 0 14px; line-height: 1.15; padding-right: 56px; }
 .modalDesc { color: var(--muted); line-height: 1.7; font-size: 19px; margin: 0; max-width: 78ch; }
 .modalHero { margin: 30px 0 6px; }
-.modalHero img, .modalHero .videoPlaceholder { width: 100%; max-height: 52vh; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: #000; }
+.modalHero > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 14px; border: 1px solid var(--border); background: #000; }
+.modalHero .videoPlaceholder { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--border); background: #000; }
 .modalHero video { width: 100%; border-radius: 14px; border: 1px solid var(--border); background: #000; }
 .modalSection { margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); }
 .modalSectionTitle { font-size: 16px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cyan); margin: 0 0 14px; }

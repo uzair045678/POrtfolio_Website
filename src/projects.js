@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL || "/";
  *   teaser = problem hook shown on the card (clamped to 2 lines)
  *
  * Optional (each section is hidden when the field is absent):
+ *   imageFull     = uncropped poster for the modal hero; cards keep `image`
  *   video         = modal hero video, defaults to the `image` poster
  *   details       = long description for the modal; falls back to `desc`
  *   meta          = [{ label, value }] spec grid (Role, Company, Platform, Stack)
@@ -190,6 +191,7 @@ const projects = [
     desc: "Multilingual Unreal Engine VR experience.",
     teaser: "A Hajj tour must work across languages and for visitors who can't travel.",
     image: base + "images/virtual-hajj-tour.webp",
+    imageFull: base + "images/full/virtual-hajj-tour.webp",
     tags: ["Unreal Engine", "VR"],
     contentFirst: true,
     meta: [
@@ -256,6 +258,7 @@ const projects = [
     desc: "Upload AR image targets at runtime and choose what plays on them — cloud recognition with OpenCV validation.",
     teaser: "AR image targets are fixed at build time — adding one means a new build.",
     image: base + "images/ar-media-platform.webp",
+    imageFull: base + "images/full/ar-media-platform.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
     meta: [
@@ -282,6 +285,7 @@ const projects = [
     desc: "AR app that uses plane detection and spatial mapping to measure real-world objects and distances with high accuracy.",
     teaser: "A tape needs you to reach the object; guessing the distance is unreliable.",
     image: base + "images/ar-measurement-app.webp",
+    imageFull: base + "images/full/ar-measurement-app.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
     meta: [
@@ -317,6 +321,7 @@ const projects = [
     desc: "Scannable AR contact card overlaying 3D portfolio content for interactive networking.",
     teaser: "A printed card gets thrown away; it shows a name, not the work.",
     image: base + "images/ar-contact-card.webp",
+    imageFull: base + "images/full/ar-contact-card.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
     meta: [
@@ -352,6 +357,7 @@ const projects = [
     desc: "Fetches weather via API and displays it in an interactive AR interface with 3D weather models.",
     teaser: "Forecasts are numbers on a flat screen; weather reads better at room scale.",
     image: base + "images/ar-weather.webp",
+    imageFull: base + "images/full/ar-weather.webp",
     tags: ["Unity", "AR"],
     contentFirst: true,
     meta: [
@@ -387,6 +393,7 @@ const projects = [
     desc: "WebAR-based system for interactive 3D model placement using plane detection with WebXR.",
     teaser: "Installing an app to place a 3D model is a wall most people never climb.",
     image: base + "images/webar-object-placement.webp",
+    imageFull: base + "images/full/webar-object-placement.webp",
     tags: ["AR"],
     contentFirst: true,
     meta: [
@@ -426,6 +433,7 @@ const projects = [
     desc: "Unity PC app controlling Arduino robots with live battle telemetry, Mirror multiplayer, and Firebase sync.",
     teaser: "Robots and the app driving them must share commands and telemetry live.",
     image: base + "images/robot-simulation.webp",
+    imageFull: base + "images/full/robot-simulation.webp",
     tags: ["Unity", "Multiplayer", "Simulation"],
     contentFirst: true,
     meta: [
@@ -463,6 +471,7 @@ const projects = [
     desc: "Android puzzle game, 10k+ downloads, with load times cut by 20% through Unity Ads and Firebase Analytics.",
     teaser: "A live game with 10k+ downloads had to start faster and fund itself.",
     image: base + "images/color-connect.webp",
+    imageFull: base + "images/full/color-connect.webp",
     tags: ["Unity", "Mobile", "Games"],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.XRDigital.DotConnect" },
@@ -497,6 +506,7 @@ const projects = [
     desc: "Live mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
     teaser: "After launch, a live game needs ads and analytics kept healthy.",
     image: base + "images/ricochet-monster.webp",
+    imageFull: base + "images/full/ricochet-monster.webp",
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.Monster2" },
     ],
@@ -534,6 +544,7 @@ const projects = [
     desc: "Live runner-style mobile game on Android/iOS — ad monetisation and analytics maintained post-release.",
     teaser: "A live runner lives on retention, so ads and analytics must keep working.",
     image: base + "images/mob-rushers.webp",
+    imageFull: base + "images/full/mob-rushers.webp",
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.DefaultCompany.RunnerClash" },
     ],

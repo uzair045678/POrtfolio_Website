@@ -43,7 +43,7 @@ function HeroMedia({ project }) {
       {project.video ? (
         <LazyVideo src={project.video} poster={project.image} title={project.title} />
       ) : (
-        <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+        <img src={project.imageFull || project.image} alt={project.title} loading="lazy" decoding="async" />
       )}
     </div>
   );
