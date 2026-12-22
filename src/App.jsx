@@ -151,12 +151,36 @@ function Skills() {
   );
 }
 
+const portfolioTags = [
+  "All",
+  ...new Set(projectList.flatMap((project) => project.tags)),
+];
+
 function Portfolio({ onOpen }) {
   const [activeTag, setActiveTag] = useState("All");
-  const tags = [
-    "All",
-    ...new Set(projectList.flatMap((project) => project.tags)),
-  ];
+
+  // Deep link: /?filter=Unity opens the portfolio pre-filtered and scrolled
+  // into view. Read in an effect (not during render) so the prerendered HTML
+  // still hydrates with "All" first — same pattern as useProjectRoute.
+  useEffect(() => {
+    const sync = () => {
+      const filter = new URLSearchParams(window.location.search).get("filter");
+      if (!filter || filter === "All" || !portfolioTags.includes(filter)) return;
+      setActiveTag(filter);
+      // Instant, not smooth: the card layout animation cancels a smooth scroll.
+      document.getElementById("portfolio")?.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    sync();
+  }, []);
+
+  const selectTag = (tag) => {
+    setActiveTag(tag);
+    const url = new URL(window.location.href);
+    if (tag === "All") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", tag);
+    window.history.replaceState(window.history.state, "", url);
+  };
+
   const visibleProjects = activeTag === "All"
     ? projectList
     : projectList.filter((project) => project.tags.includes(activeTag));
@@ -166,12 +190,12 @@ function Portfolio({ onOpen }) {
       <p className="label">PORTFOLIO</p>
       <h2 className="sectionTitle">Portfolio <span>Projects</span></h2>
       <div className="categoryFilters" role="group" aria-label="Filter portfolio projects by category">
-        {tags.map((tag) => (
+        {portfolioTags.map((tag) => (
           <button
             className={`categoryFilter${activeTag === tag ? " active" : ""}`}
             type="button"
             aria-pressed={activeTag === tag}
-            onClick={() => setActiveTag(tag)}
+            onClick={() => selectTag(tag)}
             key={tag}
           >
             {tag}

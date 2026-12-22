@@ -136,8 +136,6 @@ function ModalBody({ project, onClose, onNavigate }) {
             <p className="modalDesc">{project.details || project.desc}</p>
           </header>
 
-          <HeroMedia project={project} />
-
           {project.meta?.length ? <MetaGrid meta={project.meta} /> : null}
 
           {project.problem ? (
@@ -149,6 +147,10 @@ function ModalBody({ project, onClose, onNavigate }) {
             : null}
 
           {project.metaTail?.length ? <MetaGrid meta={project.metaTail} /> : null}
+
+          <div className="modalTail">
+            <HeroMedia project={project} />
+          </div>
 
           {project.media?.length ? (
             <Section title="Media">
