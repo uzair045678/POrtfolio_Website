@@ -58,5 +58,6 @@ npm run lint
 
 ## Notes
 
-- The site is deployed under the base path `/Portfolio_Website/` (set in `vite.config.js`), so it works on GitHub Pages.
-- The 3D avatar model is large (~2.6 MB) and is loaded lazily after the page finishes loading.
+- The site is deployed on two hosts from the same code: GitHub Pages serves under `/Portfolio_Website/`, Cloudflare Pages serves at `https://uzair-ahmad.pages.dev/` (domain root). `vite.config.js` picks the matching asset base and absolute URLs from Cloudflare's `CF_PAGES`/`CF_PAGES_URL` build variables, so `npm run build` is correct on both CI systems.
+- Cloudflare Pages Git builds need no extra settings: connect the repo, build command `npm run build`, output directory `dist`. For a manual/direct upload instead, run `npm run build:cf` (forces the root-relative Cloudflare output) and deploy `dist`.
+- The 3D avatar model is loaded lazily after the page finishes loading.
