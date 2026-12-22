@@ -45,6 +45,23 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "01f1a70aa142458d874b77e3db0e1f53"}'></script><!-- End Cloudflare Web Analytics -->
+    <!-- Cloudflare Web Analytics: load the token for the hostname currently serving this build. -->
+    <script>
+      (() => {
+        const tokens = {
+          "uzair045678.github.io": "01f1a70aa142458d874b77e3db0e1f53",
+          "uzair-ahmad.pages.dev": "0a8ff6e64eb440248abf396192bd3359",
+        };
+        const token = tokens[window.location.hostname];
+        if (!token) return;
+
+        const beacon = document.createElement("script");
+        beacon.type = "module";
+        beacon.src =
+          "https://static.cloudflareinsights.com/beacon.min.js?token=" +
+          encodeURIComponent(token);
+        document.head.appendChild(beacon);
+      })();
+    </script>
   </body>
 </html>
