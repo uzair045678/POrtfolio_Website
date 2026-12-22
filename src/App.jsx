@@ -439,7 +439,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .label { color: var(--cyan); letter-spacing: 3px; font-size: 12px; text-align: center; margin: 0 0 8px; }
 .sectionTitle { text-align: center; font-size: clamp(36px, 5vw, 64px); margin: 0 0 55px; line-height: 1; }
 .sectionTitle span, .logo span, .hero h1 span, .hero h2 span { color: var(--cyan); text-shadow: 0 0 30px rgba(0,255,240,.55); }
-.navbar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 24px 12%; background: rgba(0,0,0,.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.05); }
+.navbar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 24px 12%; background: rgba(5,5,5,.94); border-bottom: 1px solid rgba(255,255,255,.05); }
 .logo { font-size: 28px; font-weight: 800; }
 nav { display: flex; gap: 34px; }
 nav a { min-height: 44px; padding: 8px 4px; display: inline-flex; align-items: center; font-size: 15px; transition: .3s; }
@@ -452,7 +452,7 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .typeCursor { color: var(--cyan); font-weight: 400; animation: caretBlink 1s step-end infinite; }
 @keyframes caretBlink { 50% { opacity: 0; } }
 .hero p { max-width: 650px; color: #d4d4d4; line-height: 1.8; font-weight: 500; font-size: 17px; }
-.heroImageWrap { position: relative; justify-self: center; width: min(430px, 82vw); aspect-ratio: 1; border-radius: 50%; padding: 7px; background: var(--cyan); box-shadow: 0 0 38px rgba(0,255,240,.7); }
+.heroImageWrap { position: relative; justify-self: center; width: min(430px, 100%, 82vw); aspect-ratio: 1; border-radius: 50%; padding: 7px; background: var(--cyan); box-shadow: 0 0 38px rgba(0,255,240,.7); }
 .openToWorkBadge { position: absolute; top: 18px; right: 18px; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 2px solid var(--cyan); border-radius: 999px; background: var(--cyan); color: #050505; box-shadow: 0 0 28px rgba(0,255,240,.55); font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: .4px; white-space: nowrap; }
 .openToWorkDot { width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; background: #050505; box-shadow: 0 0 0 4px rgba(5,5,5,.12); }
 .heroCanvasWrap { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 32%, rgba(0,255,240,.30), rgba(0,255,240,.06) 58%, transparent 76%); }
@@ -461,6 +461,7 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 .heroFallbackImg.loaded { opacity: 0; pointer-events: none; }
 .heroCanvasInner { width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 .heroCanvasInner.loaded { opacity: 1; }
+.heroCanvasLayer { width: 100%; height: 100%; }
 .socials { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 28px 0; }
 .socials a { width: 52px; height: 52px; display: grid; place-items: center; border: 2px solid var(--cyan); border-radius: 50%; color: var(--cyan); transition: .3s; }
 .socials a:hover { background: var(--cyan); color: #000; box-shadow: 0 0 25px var(--cyan); transform: translateY(-4px); }
@@ -614,7 +615,7 @@ footer p { margin: 0; }
 @media (min-width: 981px) and (max-width: 1120px) {
   .stat.statSmall h3 { font-size: 17px; }
 }
-@media (min-width: 981px) and (max-width: 1520px) {
+@media (min-width: 981px) and (max-width: 1365px) {
   .projectGrid, .videoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
