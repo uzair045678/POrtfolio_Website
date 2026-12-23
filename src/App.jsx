@@ -20,8 +20,6 @@ import ProjectModal from "./ProjectModal.jsx";
 import useProjectRoute from "./useProjectRoute.js";
 import { projectList, featuredProjects, getProject } from "./projects.js";
 
-const base = import.meta.env.BASE_URL || "/";
-
 const skills = [
   { icon: <Gamepad2 />, title: "Engines & Languages", items: ["Unity (2D/3D, AR, VR)", "Unreal Engine (BP, C++)", "C#", "C++", "Python"] },
   { icon: <Cpu />, title: "XR & Networking", items: ["Photon / Mirror", "Netcode for GameObjects", "Firebase", "Vuforia", "XR Toolkit", "AR Foundation", "Meta XR SDK"] },
@@ -400,7 +398,6 @@ function Footer() {
         <a href="#portfolio">Portfolio</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
-        <a href={base + "profile.html"}>Professional Profile</a>
       </nav>
       <p>© Uzair Ahmad Mirza | All Rights Reserved</p>
     </footer>
