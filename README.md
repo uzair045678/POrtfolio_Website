@@ -5,6 +5,7 @@ Portfolio of Uzair Ahmad Mirza, an XR & Software Developer building interactive 
 The site showcases AR, VR, and XR work including training simulators, multiplayer experiences, mobile games, WebAR, and real-time robot control. It remains an interactive React application while build-time prerendering exposes the full portfolio content to search engines and non-JavaScript clients.
 
 **Live site:** [uzair045678.github.io/Portfolio_Website](https://uzair045678.github.io/Portfolio_Website/)
+**Live site:**  [https://uzair-ahmad.pages.dev]
 
 ## Requirements
 
