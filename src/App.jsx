@@ -568,6 +568,8 @@ nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom
 /* Modal tag chips are bumped locally; .tags is shared with the Skills grid. */
 .modalHeader .tags span, .modalTail .tags span { font-size: 15px; padding: 10px 15px; }
 .modalGallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.modalArchitectureGallery { grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
+.modalArchitectureGallery .modalFigure { padding: 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: #050505; }
 .modalFigure { margin: 0; }
 .modalFigure img, .modalFigure video { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #000; }
 .modalFigure figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }

@@ -54,6 +54,30 @@ function Flow({ steps, label }) {
   );
 }
 
+function MediaGallery({ items, className = "" }) {
+  return (
+    <div className={["modalGallery", className].filter(Boolean).join(" ")}>
+      {items.map((item) => (
+        <figure key={item.src} className="modalFigure">
+          {item.type === "video" ? (
+            <video
+              src={item.src}
+              controls
+              playsInline
+              preload="none"
+              poster={item.poster}
+              aria-label={item.alt || "Project media"}
+            />
+          ) : (
+            <img src={item.src} alt={item.alt || "Project media"} loading="lazy" decoding="async" />
+          )}
+          {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function RichSection({ section }) {
   const flows = section.flows?.length
     ? section.flows
@@ -78,6 +102,7 @@ function RichSection({ section }) {
           </ul>
         </>
       ) : null}
+      {section.diagrams?.length ? <MediaGallery items={section.diagrams} className="modalArchitectureGallery" /> : null}
     </Section>
   );
 }
@@ -103,7 +128,8 @@ function ModalBody({ project, onClose, onNavigate }) {
   const index = projectList.findIndex((item) => item.slug === project.slug);
   const previous = index > 0 ? projectList[index - 1] : null;
   const next = index >= 0 && index < projectList.length - 1 ? projectList[index + 1] : null;
-  const isExperiment = project.meta?.some((item) => item.label === "Type" && item.value === "Experiment");
+  const isExperiment = Boolean(project.objective) || project.meta?.some((item) => item.label === "Type" && item.value === "Experiment");
+  const objective = project.objective || project.problem;
 
   return (
     <motion.div
@@ -138,8 +164,8 @@ function ModalBody({ project, onClose, onNavigate }) {
 
           {project.meta?.length ? <MetaGrid meta={project.meta} /> : null}
 
-          {project.problem ? (
-            <Section title={isExperiment ? "Objective" : "Problem"}><p>{project.problem}</p></Section>
+          {objective ? (
+            <Section title={isExperiment ? "Objective" : "Problem"}><p>{objective}</p></Section>
           ) : null}
 
           {project.sections?.length
@@ -156,25 +182,7 @@ function ModalBody({ project, onClose, onNavigate }) {
 
           {project.media?.length ? (
             <Section title="Media">
-              <div className="modalGallery">
-                {project.media.map((item) => (
-                  <figure key={item.src} className="modalFigure">
-                    {item.type === "video" ? (
-                      <video
-                        src={item.src}
-                        controls
-                        playsInline
-                        preload="none"
-                        poster={item.poster}
-                        aria-label={item.alt || project.title}
-                      />
-                    ) : (
-                      <img src={item.src} alt={item.alt || project.title} loading="lazy" decoding="async" />
-                    )}
-                    {item.caption ? <figcaption>{item.caption}</figcaption> : null}
-                  </figure>
-                ))}
-              </div>
+              <MediaGallery items={project.media} />
             </Section>
           ) : null}
 

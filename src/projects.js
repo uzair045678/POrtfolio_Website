@@ -15,10 +15,10 @@ const base = import.meta.env.BASE_URL || "/";
  *   details       = long description for the modal; falls back to `desc`
  *   meta          = [{ label, value }] spec grid (Role, Company, Platform, Stack)
  *   metaTail      = [{ label, value }] same spec grid, rendered after `sections`
- *   problem       = the problem / objective (projects whose meta Type is
- *                   "Experiment" render this section as "Objective")
+ *   problem       = the problem for a client or production project
+ *   objective     = the objective for an experiment or independent prototype
  *   sections      = rich case-study blocks for full write-ups. Each entry:
- *                     { title, text?, itemsTitle?, items?, flow?, flows? }
+ *                     { title, text?, itemsTitle?, items?, flow?, flows?, diagrams? }
  *                   - text       = paragraph
  *                   - itemsTitle = small label above the bullet list
  *                   - items      = bullet list
@@ -796,75 +796,110 @@ const projects = [
   },
   {
     slug: "webxr-pbr-viewer",
-    title: "WebXR PBR Product Viewer",
-    category: "WebXR & 3D Product Visualization",
-    desc: "A browser-based WebXR product viewer that renders GLB models with a hand-written metal-rough PBR pipeline, supports WebGPU with WebGL2 fallback, and places products at true scale on real surfaces in AR.",
+    title: "WebXR Product Viewer & AR Configurator",
+    category: "WebXR & Interactive 3D Visualization",
+    desc: "A browser-based 3D product visualization and AR configurator featuring physically based rendering, interactive material customization, GLB model loading, adaptive rendering quality, and real-world-scale AR placement without requiring a native application.",
     image: base + "images/webxr-pbr-viewer.png",
-    tags: ["WebXR", "Three.js", "WebGPU", "TypeScript"],
+    tags: ["WebXR", "Three.js", "WebGPU", "TypeScript", "TSL"],
     meta: [
-      { label: "Platform", value: "Desktop and mobile web, WebXR" },
-      { label: "Stack", value: "TypeScript, Vite, three.js, TSL, WebGPU, WebGL2" },
-      { label: "Type", value: "Experiment" },
-    ],
-    metaTail: [
       { label: "Role", value: "Independent Developer" },
+      { label: "Project Type", value: "Independent Technical Prototype" },
+      { label: "Platform", value: "Desktop Web, Mobile Web, WebXR" },
+      { label: "Technology Stack", value: "TypeScript, Three.js, TSL, WebGPU, WebGL2, WebXR, Vite, GLTFLoader, Vitest, Playwright" },
     ],
-    problem: "Product teams need a lightweight way to inspect a 3D asset in the browser and preview it at real-world scale without installing a native application. This learning project explores that workflow through a self-contained WebXR viewer.",
+    objective: "Conventional online product presentations rely heavily on static images and videos, limiting users' ability to explore product geometry, evaluate material finishes, and understand how a product fits within a physical environment. This project explores a browser-native alternative that combines interactive 3D visualization, physically based rendering, and augmented reality without requiring a dedicated native application.",
     sections: [
       {
         title: "Solution",
-        text: "A typed browser viewer that loads binary glTF models through a file picker or drag-and-drop, renders them with a hand-written metal-rough PBR pipeline, and supports WebGPU with a WebGL2 fallback. On compatible devices, users can enter AR, detect a real surface and place the product at true scale.",
+        text: "Developed an interactive WebXR product viewer that allows users to load GLB models, inspect their geometry, customize material finishes, review product specifications, and preview products at real-world scale on compatible AR devices. The application integrates a custom physically based rendering pipeline with WebGPU and WebGL2 fallback, automatic model framing, asset validation, adaptive rendering quality, and QR-based mobile handoff.",
       },
       {
         title: "Outcome",
-        text: "Delivered a working WebXR product-viewer prototype with a shareable web entry point, bundled demo asset, adaptive rendering quality and automated coverage for model framing, scene traversal, validation, budgets and quality control.",
+        text: "Delivered a publicly accessible, browser-based prototype demonstrating interactive product visualization, material customization, GLB asset loading, and a real-world-scale AR placement workflow. The project establishes a reusable technical foundation for product configurators, e-commerce visualization, and interactive industrial product presentations while demonstrating browser-native rendering and XR development capabilities.",
       },
       {
         title: "My Contributions",
         items: [
-          "Designed the typed XRViewer API for model loading, variants, sizing and AR session control.",
-          "Implemented the metal-rough PBR material pipeline in TSL, including GGX, Smith and Schlick terms with a procedural IBL.",
-          "Built GLB validation, decoder setup, texture caps and model-budget checks for browser and mobile constraints.",
-          "Implemented WebXR reference spaces, hit-testing, reticle placement and true-scale product placement.",
-          "Added adaptive quality tiers, WebGPU/WebGL2 backend selection and multiview capability detection.",
-          "Added unit and Playwright coverage for core scene, model and quality workflows.",
+          "Designed a modular, strongly typed XRViewer API for model loading, material variants, sizing, and AR session management.",
+          "Implemented a custom metallic-roughness PBR material pipeline using Three.js Shading Language (TSL), incorporating GGX, Smith, Schlick, and procedural image-based lighting.",
+          "Developed GLB loading through file selection and drag-and-drop, including decoder integration, model validation, scene traversal, and automatic framing.",
+          "Implemented WebGPU renderer selection, WebGL2 fallback, and multiview capability detection.",
+          "Integrated WebXR reference spaces, surface hit testing, placement reticles, and real-world-scale object placement.",
+          "Developed adaptive rendering quality, texture constraints, and model complexity budgets for browser and mobile rendering.",
+          "Implemented interactive material variants, product specifications, and QR-based mobile handoff interfaces.",
+          "Added automated unit and browser-based testing using Vitest and Playwright.",
+          "Deployed the application as a publicly accessible web demonstration.",
         ],
       },
       {
         title: "Technical Architecture",
         flows: [
           {
-            label: "Asset path",
-            steps: ["GLB Drop / File Picker", "Model Validation", "GLTFLoader + Decoders", "Scene Graph + Bounds", "PBR Material Set", "WebGPU / WebGL2 Renderer"],
+            label: "Asset Processing & Rendering",
+            steps: ["GLB File Selection / Drag-and-Drop", "Asset Validation", "GLTFLoader & Decoders", "Scene Graph & Model Bounds", "Custom TSL PBR Materials", "WebGPU / WebGL2 Renderer", "Interactive 3D Viewer"],
           },
           {
-            label: "AR path",
-            steps: ["WebXR Session", "Hit-Test Reference Space", "Reticle", "Select Placement", "True-Scale Product", "XR Render Loop"],
+            label: "WebXR Placement",
+            steps: ["WebXR Session", "Reference Spaces & Hit Testing", "Surface Placement Reticle", "User Placement Confirmation", "Real-World-Scale Product Placement", "XR Rendering Loop"],
           },
           {
-            label: "Quality path",
-            steps: ["Frame-Time Samples", "Quality Controller", "Pixel Ratio + Texture Budget", "XR Framebuffer Scale"],
+            label: "Adaptive Rendering Quality",
+            steps: ["Frame-Time Monitoring", "Quality Controller", "Pixel Ratio, Texture Budgets & XR Framebuffer Scaling", "Adaptive Rendering Quality"],
+          },
+        ],
+        diagrams: [
+          {
+            src: base + "images/webxr-architecture-asset-processing.png",
+            alt: "Asset processing and rendering workflow from GLB upload through the interactive 3D viewer",
+            caption: "Asset Processing & Rendering workflow.",
+          },
+          {
+            src: base + "images/webxr-architecture-xr-placement.png",
+            alt: "WebXR placement workflow from an XR session through real-world-scale product placement",
+            caption: "WebXR Placement workflow.",
+          },
+          {
+            src: base + "images/webxr-architecture-adaptive-quality.png",
+            alt: "Adaptive rendering quality workflow from frame-time monitoring through quality adjustment",
+            caption: "Adaptive Rendering Quality workflow.",
           },
         ],
       },
       {
         title: "Key Technical Challenges",
         items: [
-          "Supporting different browser GPU capabilities through a WebGPU-first renderer with a WebGL2 fallback.",
-          "Keeping user-supplied GLB assets practical for mobile GPUs through validation, texture budgets and texture resampling.",
-          "Making AR placement predictable by combining hit-testing, reference spaces, reticle feedback and authored model scale.",
+          "Cross-Browser Rendering Compatibility — implemented WebGPU-first rendering with WebGL2 fallback to accommodate differences in browser and device graphics capabilities.",
+          "Physically Based Material Rendering — developed a custom metallic-roughness material pipeline using TSL to support realistic surface responses, reflective materials, and configurable material finishes.",
+          "User-Provided Asset Complexity — implemented GLB validation, model budgets, texture constraints, and texture resampling to manage the rendering demands of user-provided 3D assets.",
+          "Adaptive Rendering Performance — implemented frame-time monitoring and quality controls to adjust rendering settings according to device performance.",
+          "Real-World-Scale AR Placement — combined WebXR reference spaces, hit testing, placement reticles, and authored model dimensions to support predictable product placement on real-world surfaces.",
         ],
       },
       {
         title: "Technology Stack",
-        text: "TypeScript, Vite, three.js, TSL, WebGPU, WebGL2, WebXR, GLTFLoader, Vitest and Playwright.",
+        items: [
+          "Language: TypeScript",
+          "3D Engine: Three.js",
+          "Shader Development: Three.js Shading Language (TSL)",
+          "Rendering APIs: WebGPU, WebGL2",
+          "XR Integration: WebXR Device API",
+          "Asset Pipeline: glTF, GLB, GLTFLoader",
+          "Build Tool: Vite",
+          "Testing: Vitest, Playwright",
+          "Deployment: GitHub Pages",
+        ],
       },
     ],
     media: [
       {
+        src: base + "images/webxr-mobile-handoff.png",
+        alt: "WebXR viewer displaying the QR code mobile sharing interface",
+        caption: "QR-based mobile handoff for accessing the product viewer on compatible mobile devices.",
+      },
+      {
         src: base + "images/webxr-pbr-viewer-ar.png",
-        alt: "WebXR PBR viewer showing the Damaged Helmet with the Enter AR prompt",
-        caption: "AR entry flow with the bundled Damaged Helmet demo asset.",
+        alt: "WebXR product viewer showing the Damaged Helmet with the Enter AR prompt",
+        caption: "WebXR augmented reality entry interface for previewing 3D products on compatible devices.",
       },
     ],
     links: [
