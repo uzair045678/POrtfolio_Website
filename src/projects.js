@@ -706,6 +706,186 @@ const projects = [
       },
     ],
   },
+  {
+    slug: "360-panorama-apartment-tour",
+    title: "360° Panorama Apartment Tour",
+    category: "Real Estate & Virtual Tours",
+    desc: "A browser-based 360-degree panorama tour that lets prospective buyers explore an apartment before purchase, giving them an interactive view of the property and the spaces they are considering, including the full apartment.",
+    image: base + "images/apartment-tour/Modern apartment 360° virtual tour.png",
+    imageFull: base + "images/apartment-tour/overview.png",
+    tags: ["360° Virtual Tour", "WebVR", "Keypano"],
+    meta: [
+      { label: "Type", value: "360° virtual tour" },
+      { label: "Platform", value: "Web browser (desktop & mobile), WebVR" },
+      { label: "Stack", value: "Keypano, krpano, WebVR" },
+    ],
+    problem: "An apartment's layout, finishes and flow between rooms are difficult to communicate through flat photos alone, and an in-person visit is not always practical. A 360° panorama tour gives remote viewers a way to look around each space and move between rooms at their own pace.",
+    sections: [
+      {
+        title: "Solution",
+        text: "A browser-based 360° panorama tour of the apartment, published on Keypano. Visitors can look around six scenes — Kitchen and Dining Area, Living Room, Terrace, Hallway, Bathroom and Bedroom — and move between them using in-view navigation hotspots or the scene picker. The viewer also provides fullscreen mode, WebVR entry and Normal, Little Planet and Fisheye view modes.",
+      },
+      {
+        title: "Outcome",
+        text: "Delivered a publicly accessible six-scene apartment tour that opens from a single link in a web browser, with no application installation required.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Created the 360° apartment tour on Keypano with six named scenes: Kitchen and Dining Area, Living Room, Terrace, Hallway, Bathroom and Bedroom.",
+          "Connected the spaces with navigation hotspots so visitors can move between rooms from inside the panorama.",
+          "Published the tour as a shareable web link.",
+        ],
+      },
+      {
+        title: "Technical Architecture",
+        text: "Keypano hosts the six 360° scenes and delivers them through the krpano viewer running in the visitor's browser. Navigation hotspots and the scene picker load the selected scene in place, without leaving the tour page.",
+        flow: ["Visitor Web Browser", "Keypano 360° Viewer (krpano)", "Scene Tiles", "Navigation Hotspots / Scene Picker", "Selected 360° Scene"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Keypano (360° tour hosting and viewer), krpano rendering engine, WebVR.",
+      },
+    ],
+    media: [
+      {
+        src: base + "images/apartment-tour/overview.png",
+        alt: "Bright living room overview from the 360-degree apartment tour",
+        caption: "Apartment overview with the living room, skyline view and open-plan layout.",
+      },
+      {
+        src: base + "images/apartment-tour/kitchen-dining.png",
+        alt: "Kitchen and dining area from the 360-degree apartment tour",
+        caption: "Kitchen and dining area with panoramic city views.",
+      },
+      {
+        src: base + "images/apartment-tour/kitchen.png",
+        alt: "Apartment kitchen from the 360-degree apartment tour",
+        caption: "Kitchen island, appliances and built-in storage.",
+      },
+      {
+        src: base + "images/apartment-tour/Sunlit kitchen with urban views.png",
+        alt: "Sunlit kitchen with urban city views",
+        caption: "Sunlit kitchen with urban views.",
+      },
+      {
+        src: base + "images/apartment-tour/terrace-view.png",
+        alt: "Terrace dining area from the 360-degree apartment tour",
+        caption: "Terrace dining area with an elevated city view.",
+      },
+      {
+        src: base + "images/apartment-tour/Dining_Terrace_View.jpg",
+        alt: "Dining terrace with panoramic city views",
+        caption: "Dining terrace with panoramic city views.",
+      },
+      {
+        src: base + "images/apartment-tour/Modern high-rise terrace with skyline views-3.png",
+        alt: "Modern high-rise terrace with skyline views",
+        caption: "Modern high-rise terrace with skyline views.",
+      },
+      {
+        src: base + "images/apartment-tour/city-view.png",
+        alt: "Panoramic city view from the apartment windows",
+        caption: "Panoramic city view from the apartment's dining area.",
+      },
+      {
+        src: base + "images/apartment-tour/living-room.png",
+        alt: "Living room scene from the 360-degree apartment tour",
+        caption: "Living room scene with navigation hotspots.",
+      },
+      {
+        src: base + "images/apartment-tour/bathroom.webp",
+        alt: "Bathroom scene in the 360° apartment tour",
+        caption: "Bathroom scene with the scene picker.",
+      },
+      {
+        src: base + "images/apartment-tour/bedroom.webp",
+        alt: "Bedroom scene in the 360° apartment tour",
+        caption: "Bedroom scene with the scene picker.",
+      },
+    ],
+    links: [
+      { label: "Open 360° Tour", url: "https://www.keypano.com/v/1reb_g3396_8r6-1798213178.html" },
+    ],
+  },
+  {
+    slug: "webxr-pbr-viewer",
+    title: "WebXR PBR Product Viewer",
+    category: "WebXR & 3D Product Visualization",
+    desc: "A browser-based WebXR product viewer that renders GLB models with a hand-written metal-rough PBR pipeline, supports WebGPU with WebGL2 fallback, and places products at true scale on real surfaces in AR.",
+    image: base + "images/webxr-pbr-viewer.png",
+    tags: ["WebXR", "Three.js", "WebGPU", "TypeScript"],
+    meta: [
+      { label: "Platform", value: "Desktop and mobile web, WebXR" },
+      { label: "Stack", value: "TypeScript, Vite, three.js, TSL, WebGPU, WebGL2" },
+      { label: "Type", value: "Experiment" },
+    ],
+    metaTail: [
+      { label: "Role", value: "Independent Developer" },
+    ],
+    problem: "Product teams need a lightweight way to inspect a 3D asset in the browser and preview it at real-world scale without installing a native application. This learning project explores that workflow through a self-contained WebXR viewer.",
+    sections: [
+      {
+        title: "Solution",
+        text: "A typed browser viewer that loads binary glTF models through a file picker or drag-and-drop, renders them with a hand-written metal-rough PBR pipeline, and supports WebGPU with a WebGL2 fallback. On compatible devices, users can enter AR, detect a real surface and place the product at true scale.",
+      },
+      {
+        title: "Outcome",
+        text: "Delivered a working WebXR product-viewer prototype with a shareable web entry point, bundled demo asset, adaptive rendering quality and automated coverage for model framing, scene traversal, validation, budgets and quality control.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Designed the typed XRViewer API for model loading, variants, sizing and AR session control.",
+          "Implemented the metal-rough PBR material pipeline in TSL, including GGX, Smith and Schlick terms with a procedural IBL.",
+          "Built GLB validation, decoder setup, texture caps and model-budget checks for browser and mobile constraints.",
+          "Implemented WebXR reference spaces, hit-testing, reticle placement and true-scale product placement.",
+          "Added adaptive quality tiers, WebGPU/WebGL2 backend selection and multiview capability detection.",
+          "Added unit and Playwright coverage for core scene, model and quality workflows.",
+        ],
+      },
+      {
+        title: "Technical Architecture",
+        flows: [
+          {
+            label: "Asset path",
+            steps: ["GLB Drop / File Picker", "Model Validation", "GLTFLoader + Decoders", "Scene Graph + Bounds", "PBR Material Set", "WebGPU / WebGL2 Renderer"],
+          },
+          {
+            label: "AR path",
+            steps: ["WebXR Session", "Hit-Test Reference Space", "Reticle", "Select Placement", "True-Scale Product", "XR Render Loop"],
+          },
+          {
+            label: "Quality path",
+            steps: ["Frame-Time Samples", "Quality Controller", "Pixel Ratio + Texture Budget", "XR Framebuffer Scale"],
+          },
+        ],
+      },
+      {
+        title: "Key Technical Challenges",
+        items: [
+          "Supporting different browser GPU capabilities through a WebGPU-first renderer with a WebGL2 fallback.",
+          "Keeping user-supplied GLB assets practical for mobile GPUs through validation, texture budgets and texture resampling.",
+          "Making AR placement predictable by combining hit-testing, reference spaces, reticle feedback and authored model scale.",
+        ],
+      },
+      {
+        title: "Technology Stack",
+        text: "TypeScript, Vite, three.js, TSL, WebGPU, WebGL2, WebXR, GLTFLoader, Vitest and Playwright.",
+      },
+    ],
+    media: [
+      {
+        src: base + "images/webxr-pbr-viewer-ar.png",
+        alt: "WebXR PBR viewer showing the Damaged Helmet with the Enter AR prompt",
+        caption: "AR entry flow with the bundled Damaged Helmet demo asset.",
+      },
+    ],
+    links: [
+      { label: "Live Demo", url: "https://uzair045678.github.io/webxr-pbr-viewer/" },
+      { label: "GitHub Repository", url: "https://github.com/uzair045678/webxr-pbr-viewer" },
+    ],
+  },
 ];
 
 const featured = [
