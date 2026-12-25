@@ -707,6 +707,94 @@ const projects = [
     ],
   },
   {
+    slug: "360-panorama-apartment-tour",
+    title: "360° Panorama Apartment Tour",
+    category: "Real Estate & Virtual Tours",
+    desc: "A browser-based 360-degree panorama tour that lets prospective buyers explore an apartment before purchase, giving them an interactive view of the property and the spaces they are considering, including the full apartment.",
+    image: base + "images/apartment-tour/Modern apartment 360° virtual tour.png",
+    imageFull: base + "images/apartment-tour/overview.png",
+    hideHeroMedia: true,
+    tags: ["360° Virtual Tour", "WebVR", "Keypano"],
+    meta: [
+      { label: "Type", value: "360° virtual tour" },
+      { label: "Platform", value: "Web browser (desktop & mobile), WebVR" },
+      { label: "Stack", value: "Keypano, krpano, WebVR" },
+    ],
+    problem: "An apartment's layout, finishes and flow between rooms are difficult to communicate through flat photos alone, and an in-person visit is not always practical. A 360° panorama tour gives remote viewers a way to look around each space and move between rooms at their own pace.",
+    sections: [
+      {
+        title: "Solution",
+        text: "A browser-based 360° panorama tour of the apartment, published on Keypano. Visitors can look around six scenes — Kitchen and Dining Area, Living Room, Terrace, Hallway, Bathroom and Bedroom — and move between them using in-view navigation hotspots or the scene picker. The viewer also provides fullscreen mode, WebVR entry and Normal, Little Planet and Fisheye view modes.",
+      },
+      {
+        title: "Outcome",
+        text: "Delivered a publicly accessible six-scene apartment tour that opens from a single link in a web browser, with no application installation required.",
+      },
+      {
+        title: "My Contributions",
+        items: [
+          "Created the 360° apartment tour on Keypano with six named scenes: Kitchen and Dining Area, Living Room, Terrace, Hallway, Bathroom and Bedroom.",
+          "Connected the spaces with navigation hotspots so visitors can move between rooms from inside the panorama.",
+          "Published the tour as a shareable web link.",
+        ],
+      },
+      {
+        title: "Technical Architecture",
+        text: "Keypano hosts the six 360° scenes and delivers them through the krpano viewer running in the visitor's browser. Navigation hotspots and the scene picker load the selected scene in place, without leaving the tour page.",
+        flow: ["Visitor Web Browser", "Keypano 360° Viewer (krpano)", "Scene Tiles", "Navigation Hotspots / Scene Picker", "Selected 360° Scene"],
+      },
+      {
+        title: "Technology Stack",
+        text: "Keypano (360° tour hosting and viewer), krpano rendering engine, WebVR.",
+      },
+    ],
+    media: [
+      {
+        src: base + "images/apartment-tour/Sunlit kitchen with urban views.png",
+        alt: "Sunlit kitchen with urban city views",
+        caption: "Sunlit kitchen with urban views.",
+      },
+      {
+        src: base + "images/apartment-tour/overview.png",
+        alt: "Bright living room overview from the 360-degree apartment tour",
+        caption: "Apartment overview with the living room, skyline view and open-plan layout.",
+      },
+      {
+        src: base + "images/apartment-tour/kitchen-dining.png",
+        alt: "Kitchen and dining area from the 360-degree apartment tour",
+        caption: "Kitchen and dining area with panoramic city views.",
+      },
+      {
+        src: base + "images/apartment-tour/Dining_Terrace_View.jpg",
+        alt: "Dining terrace with panoramic city views",
+        caption: "Dining terrace with panoramic city views.",
+      },
+      {
+        src: base + "images/apartment-tour/Modern high-rise terrace with skyline views-3.png",
+        alt: "Modern high-rise terrace with skyline views",
+        caption: "Modern high-rise terrace with skyline views.",
+      },
+      {
+        src: base + "images/apartment-tour/city-view.png",
+        alt: "Panoramic city view from the apartment windows",
+        caption: "Panoramic city view from the apartment's dining area.",
+      },
+      {
+        src: base + "images/apartment-tour/bedroom.webp",
+        alt: "Bedroom scene in the 360° apartment tour",
+        caption: "Bedroom scene with the scene picker.",
+      },
+      {
+        src: base + "images/apartment-tour/bathroom.webp",
+        alt: "Bathroom scene in the 360° apartment tour",
+        caption: "Bathroom scene with the scene picker.",
+      },
+    ],
+    links: [
+      { label: "Open 360° Tour", url: "https://www.keypano.com/v/1reb_g3396_8r6-1798213178.html" },
+    ],
+  },
+  {
     slug: "webxr-pbr-viewer",
     title: "WebXR PBR Product Viewer",
     category: "WebXR & 3D Product Visualization",

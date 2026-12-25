@@ -148,9 +148,11 @@ function ModalBody({ project, onClose, onNavigate }) {
 
           {project.metaTail?.length ? <MetaGrid meta={project.metaTail} /> : null}
 
-          <div className="modalTail">
-            <HeroMedia project={project} />
-          </div>
+          {!project.hideHeroMedia ? (
+            <div className="modalTail">
+              <HeroMedia project={project} />
+            </div>
+          ) : null}
 
           {project.media?.length ? (
             <Section title="Media">
